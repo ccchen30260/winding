@@ -21,7 +21,7 @@
             --bg-marriage: #f48fb1;
             --bg-mourning: #90a4ae;
             --bg-public: #ce93d8;
-            --bg-custom-leave: #e1bee7; /* 自訂動態假別預設背景色 */
+            --bg-custom-leave: #e1bee7;
             --border-color: #a0a0a0;
 
             --bg-ios: #f2f2f7;
@@ -47,496 +47,166 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f2f2f7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #c7c7cc;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #a1a1a6;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f2f2f7; }
+        ::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a1a1a6; }
 
         .sync-status {
-            position: fixed;
-            bottom: 20px;
-            right: 120px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 13px;
-            display: none;
-            z-index: 10001;
-            font-weight: 500;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed; bottom: 20px; right: 120px;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); color: #fff;
+            padding: 8px 16px; border-radius: 30px; font-size: 13px; display: none;
+            z-index: 10001; font-weight: 500; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .login-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.25);
-            backdrop-filter: blur(12px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.25); backdrop-filter: blur(12px);
+            display: flex; justify-content: center; align-items: center; z-index: 9999;
         }
 
         .login-card {
-            background: var(--bg-card);
-            padding: 32px 24px;
-            border-radius: 20px;
-            box-shadow: var(--shadow-card);
-            width: 90%;
-            max-width: 420px;
-            text-align: center;
-            box-sizing: border-box;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: var(--bg-card); padding: 32px 24px; border-radius: 20px;
+            box-shadow: var(--shadow-card); width: 90%; max-width: 420px;
+            text-align: center; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.3);
         }
+        .login-card h2 { margin: 0 0 24px 0; font-size: 22px; font-weight: 600; color: var(--text-primary); letter-spacing: 0.5px; }
 
-        .login-card h2 {
-            margin: 0 0 24px 0;
-            font-size: 22px;
-            font-weight: 600;
-            color: var(--text-primary);
-            letter-spacing: 0.5px;
-        }
-
-        .login-field {
-            margin-bottom: 16px;
-            text-align: left;
-        }
-
-        .login-field label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-secondary);
-        }
-
+        .login-field { margin-bottom: 16px; text-align: left; }
+        .login-field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
         .login-field input, .login-field select, .login-field textarea {
-            width: 100%;
-            padding: 12px 14px;
-            font-size: 15px;
-            background: #f8f9fa;
-            border: 1px solid var(--border-ios);
-            border-radius: 8px;
-            box-sizing: border-box;
-            color: var(--text-primary);
-            outline: none;
-            transition: all 0.2s ease;
-            font-family: inherit;
-            resize: vertical;
+            width: 100%; padding: 12px 14px; font-size: 15px; background: #f8f9fa;
+            border: 1px solid var(--border-ios); border-radius: 8px; box-sizing: border-box;
+            color: var(--text-primary); outline: none; transition: all 0.2s ease; font-family: inherit; resize: vertical;
         }
-
         .login-field input:focus, .login-field select:focus, .login-field textarea:focus {
-            border-color: var(--ios-blue);
-            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
-            background: #ffffff;
+            border-color: var(--ios-blue); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15); background: #ffffff;
         }
-
-        .login-field select option {
-            background: #ffffff;
-            color: var(--text-primary);
-        }
+        .login-field select option { background: #ffffff; color: var(--text-primary); }
 
         .login-btn {
-            width: 100%;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #fff;
-            background: var(--ios-blue);
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: all 0.2s ease;
-            letter-spacing: 0.5px;
+            width: 100%; padding: 14px; font-size: 16px; font-weight: 600; color: #fff;
+            background: var(--ios-blue); border: none; border-radius: 10px; cursor: pointer;
+            margin-top: 8px; transition: all 0.2s ease; letter-spacing: 0.5px;
         }
-        .login-btn:hover {
-            background: #0066d9;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
-        }
-        .login-btn.super-btn {
-            background: #ff9500;
-            margin-top: 12px;
-        }
-        .login-btn.super-btn:hover {
-            background: #e08600;
-            box-shadow: 0 4px 12px rgba(255, 149, 0, 0.3);
-        }
+        .login-btn:hover { background: #0066d9; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3); }
+        .login-btn.super-btn { background: #ff9500; margin-top: 12px; }
+        .login-btn.super-btn:hover { background: #e08600; box-shadow: 0 4px 12px rgba(255, 149, 0, 0.3); }
 
-        .login-error {
-            color: var(--ios-red);
-            font-size: 13px;
-            margin-top: 12px;
-            display: none;
-            font-weight: 500;
-        }
-
+        .login-error { color: var(--ios-red); font-size: 13px; margin-top: 12px; display: none; font-weight: 500; }
         .main-app { display: none; }
 
         .header-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 8px;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            border-radius: 16px;
-            box-shadow: var(--shadow-ios);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 8px; width: 100%; box-sizing: border-box; padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); border-radius: 16px;
+            box-shadow: var(--shadow-ios); border: 1px solid rgba(255, 255, 255, 0.5);
         }
-
-        .left-controls, .right-controls {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
-            max-width: 100%;
-        }
+        .left-controls, .right-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: 100%; }
 
         .control-group {
-            display: flex;
-            align-items: center;
-            background: #f8f9fa;
-            padding: 4px 8px 4px 10px;
-            border: 1px solid var(--border-ios);
-            border-radius: 8px;
-            box-sizing: border-box;
+            display: flex; align-items: center; background: #f8f9fa; padding: 4px 8px 4px 10px;
+            border: 1px solid var(--border-ios); border-radius: 8px; box-sizing: border-box;
         }
+        .control-group span { font-weight: 500; padding-right: 4px; white-space: nowrap; font-size: 13px; color: var(--text-secondary); }
 
-        .control-group span {
-            font-weight: 500;
-            padding-right: 4px;
-            white-space: nowrap;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .total-stats-group {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
+        .total-stats-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .stat-badge {
-            font-size: 12px;
-            font-weight: 500;
-            padding: 4px 10px;
-            border-radius: 20px;
-            white-space: nowrap;
-            background: #f8f9fa;
-            color: var(--text-primary);
-            border: 1px solid var(--border-ios);
+            font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 20px;
+            white-space: nowrap; background: #f8f9fa; color: var(--text-primary); border: 1px solid var(--border-ios);
         }
         .stat-badge-ot { background: #e5f1ff; color: var(--ios-blue); border-color: #cce0ff; }
         .stat-badge-lv { background: #ffe5e5; color: var(--ios-red); border-color: #ffcccc; }
         .stat-badge-ua { background: #f2f2f7; color: var(--text-muted); border-color: var(--border-ios); }
 
-        select {
-            font-size: 12px;
-            padding: 3px 4px;
-            background: transparent;
-            border: none;
-            border-radius: 6px;
-            color: var(--text-primary);
-            outline: none;
-            font-weight: 500;
-        }
-        select:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        select option {
-            background: #ffffff;
-            color: var(--text-primary);
-        }
+        select { font-size: 12px; padding: 3px 4px; background: transparent; border: none; border-radius: 6px; color: var(--text-primary); outline: none; font-weight: 500; }
+        select:disabled { opacity: 0.6; cursor: not-allowed; }
+        select option { background: #ffffff; color: var(--text-primary); }
 
-        .user-info {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-primary);
-            background: #f8f9fa;
-            padding: 4px 10px;
-            border-radius: 20px;
-            border: 1px solid var(--border-ios);
-            margin-right: 4px;
-        }
+        .user-info { font-size: 13px; font-weight: 500; color: var(--text-primary); background: #f8f9fa; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border-ios); margin-right: 4px; }
 
-        .change-pwd-btn, .logout-btn, .toggle-btn, .form-status-btn, .highlight-btn, .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn {
-            padding: 5px 12px;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--ios-blue);
-            background: #f8f9fa;
-            border: 1px solid var(--border-ios);
-            border-radius: 8px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
+        .change-pwd-btn, .logout-btn, .toggle-btn, .form-status-btn, .highlight-btn, .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn, .edit-resignation-btn {
+            padding: 5px 12px; font-size: 12px; font-weight: 500; color: var(--ios-blue); background: #f8f9fa;
+            border: 1px solid var(--border-ios); border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
         }
-        .change-pwd-btn:hover, .logout-btn:hover, .toggle-btn:hover, .form-status-btn:hover, .highlight-btn:hover, .edit-marquee-btn:hover, .edit-employee-btn:hover, .edit-leave-btn:hover {
-            background: #e5e5ea;
-        }
-
-        .logout-btn {
-            color: var(--ios-red);
-            background: #fff0f0;
-            border-color: #ffcccc;
-            font-size: 15px !important;
-            font-weight: 700 !important;
-            padding: 6px 18px !important;
-        }
-        .logout-btn:hover {
-            background: #ffe5e5;
-        }
-
+        .change-pwd-btn:hover, .logout-btn:hover, .toggle-btn:hover, .form-status-btn:hover, .highlight-btn:hover, .edit-marquee-btn:hover, .edit-employee-btn:hover, .edit-leave-btn:hover, .edit-resignation-btn:hover { background: #e5e5ea; }
+        
+        .logout-btn { color: var(--ios-red); background: #fff0f0; border-color: #ffcccc; font-size: 15px !important; font-weight: 700 !important; padding: 6px 18px !important; }
+        .logout-btn:hover { background: #ffe5e5; }
         .form-status-btn.open { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
         .form-status-btn.closed { background: #f5f5f5; color: #757575; border-color: #e0e0e0; }
-
         .highlight-btn.active { background: var(--ios-blue); color: #fff; border-color: var(--ios-blue); }
         .highlight-btn.active:hover { background: #0066d9; }
         .highlight-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn { color: #555; }
+        .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn, .edit-resignation-btn { color: #555; }
+        .edit-resignation-btn { color: #d97706 !important; }
 
         .btn-confirm {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 9999;
-            display: none;
-            padding: 14px 28px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #fff;
-            background: var(--ios-green);
-            border: none;
-            border-radius: 30px;
-            box-shadow: 0 4px 16px rgba(52, 199, 89, 0.3);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            letter-spacing: 0.5px;
+            position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: none; padding: 14px 28px;
+            font-size: 16px; font-weight: 600; color: #fff; background: var(--ios-green); border: none;
+            border-radius: 30px; box-shadow: 0 4px 16px rgba(52, 199, 89, 0.3); cursor: pointer; transition: all 0.2s ease; letter-spacing: 0.5px;
         }
-        .btn-confirm:hover:not(:disabled) {
-            background: #2db84d;
-            transform: scale(1.02);
-            box-shadow: 0 6px 20px rgba(52, 199, 89, 0.4);
-        }
-        .btn-confirm:active:not(:disabled) {
-            transform: scale(0.96);
-        }
-        .btn-confirm:disabled {
-            background: #a1a1a6 !important;
-            color: #f2f2f7 !important;
-            box-shadow: none !important;
-            cursor: default !important;
-            transform: scale(1) !important;
-            opacity: 1 !important;
-        }
+        .btn-confirm:hover:not(:disabled) { background: #2db84d; transform: scale(1.02); box-shadow: 0 6px 20px rgba(52, 199, 89, 0.4); }
+        .btn-confirm:active:not(:disabled) { transform: scale(0.96); }
+        .btn-confirm:disabled { background: #a1a1a6 !important; color: #f2f2f7 !important; box-shadow: none !important; cursor: default !important; transform: scale(1) !important; opacity: 1 !important; }
 
         .custom-modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(8px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 10000;
         }
         .custom-modal-box {
-            background: var(--bg-card);
-            padding: 32px 24px;
-            border-radius: 24px;
-            box-shadow: var(--shadow-card);
-            max-width: 420px;
-            width: 90%;
-            text-align: center;
-            animation: fadeIn 0.3s ease-out;
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: var(--bg-card); padding: 32px 24px; border-radius: 24px; box-shadow: var(--shadow-card);
+            max-width: 420px; width: 90%; text-align: center; animation: fadeIn 0.3s ease-out; border: 1px solid rgba(255, 255, 255, 0.3);
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .custom-modal-box h3 {
-            margin: 0 0 16px 0;
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--text-primary);
-            line-height: 1.4;
-        }
-        .custom-modal-box p {
-            font-size: 15px;
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
-        .modal-btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-        }
-        .modal-btn-confirm, .modal-btn-cancel {
-            padding: 12px 28px;
-            font-size: 15px;
-            font-weight: 600;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .modal-btn-confirm {
-            background: var(--ios-blue);
-            color: #fff;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.2);
-        }
-        .modal-btn-confirm:hover {
-            background: #0066d9;
-        }
-        .modal-btn-cancel {
-            background: #f2f2f7;
-            color: var(--ios-blue);
-            border: 1px solid var(--border-ios);
-        }
-        .modal-btn-cancel:hover {
-            background: #e5e5ea;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .custom-modal-box h3 { margin: 0 0 16px 0; font-size: 20px; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+        .custom-modal-box p { font-size: 15px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+        .modal-btn-group { display: flex; justify-content: center; gap: 12px; }
+        .modal-btn-confirm, .modal-btn-cancel { padding: 12px 28px; font-size: 15px; font-weight: 600; border: none; border-radius: 12px; cursor: pointer; transition: 0.2s; }
+        .modal-btn-confirm { background: var(--ios-blue); color: #fff; box-shadow: 0 2px 8px rgba(0, 122, 255, 0.2); }
+        .modal-btn-confirm:hover { background: #0066d9; }
+        .modal-btn-cancel { background: #f2f2f7; color: var(--ios-blue); border: 1px solid var(--border-ios); }
+        .modal-btn-cancel:hover { background: #e5e5ea; }
 
         .table-container {
-            overflow: auto;
-            height: calc(100vh - 155px);
-            min-height: 300px;
-            box-shadow: var(--shadow-ios);
-            background: #ffffff;
-            border-radius: 16px;
-            border: 1px solid var(--border-ios);
-            -webkit-overflow-scrolling: touch;
+            overflow: auto; height: calc(100vh - 155px); min-height: 300px; box-shadow: var(--shadow-ios);
+            background: #ffffff; border-radius: 16px; border: 1px solid var(--border-ios); -webkit-overflow-scrolling: touch;
         }
-
-        table {
-            border-collapse: separate;
-            border-spacing: 0;
-            width: 100%;
-            text-align: center;
-            font-size: 14px;
-            background: #ffffff;
-            white-space: nowrap;
-            color: var(--text-primary);
-        }
-
-        th, td {
-            border-right: 1px solid var(--border-ios);
-            border-bottom: 1px solid var(--border-ios);
-            padding: 0;
-            min-width: 32px;
-            height: 30px;
-            box-sizing: border-box;
-            background-clip: padding-box;
-        }
-
+        table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: center; font-size: 14px; background: #ffffff; white-space: nowrap; color: var(--text-primary); }
+        th, td { border-right: 1px solid var(--border-ios); border-bottom: 1px solid var(--border-ios); padding: 0; min-width: 32px; height: 30px; box-sizing: border-box; background-clip: padding-box; }
         th:first-child, td:first-child { border-left: 1px solid var(--border-ios); }
         tr:first-child th { border-top: 1px solid var(--border-ios); }
-
-        th {
-            background: #f8f9fa;
-            font-weight: 600;
-            color: var(--text-secondary);
-        }
-
+        th { background: #f8f9fa; font-weight: 600; color: var(--text-secondary); }
         thead tr:nth-child(1) th { position: sticky; top: 0; z-index: 1; }
         thead tr:nth-child(2) th { position: sticky; top: 30px; z-index: 1; }
         thead tr:nth-child(3) th { position: sticky; top: 60px; z-index: 1; }
 
-        .stats-ot {
-            position: sticky; left: 0; width: 40px; min-width: 40px; z-index: 2;
-            color: var(--ios-blue); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios);
-        }
-        .stats-lv {
-            position: sticky; left: 40px; width: 40px; min-width: 40px; z-index: 2;
-            color: var(--ios-red); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios);
-        }
-        .col-name {
-            position: sticky; left: 80px; width: 70px; min-width: 70px; z-index: 2;
-            font-weight: 600; background: #f8f9fa; box-shadow: 1px 0 6px rgba(0,0,0,0.02);
-            border-right: 1px solid var(--border-ios);
-            color: var(--text-primary);
-        }
-
-        thead th.stats-ot, thead th.stats-lv, thead th.col-name {
-            z-index: 3 !important;
-            background: #f2f2f7 !important;
-            color: var(--text-primary) !important;
-            text-shadow: none;
-        }
-
+        .stats-ot { position: sticky; left: 0; width: 40px; min-width: 40px; z-index: 2; color: var(--ios-blue); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios); }
+        .stats-lv { position: sticky; left: 40px; width: 40px; min-width: 40px; z-index: 2; color: var(--ios-red); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios); }
+        .col-name { position: sticky; left: 80px; width: 70px; min-width: 70px; z-index: 2; font-weight: 600; background: #f8f9fa; box-shadow: 1px 0 6px rgba(0,0,0,0.02); border-right: 1px solid var(--border-ios); color: var(--text-primary); }
+        thead th.stats-ot, thead th.stats-lv, thead th.col-name { z-index: 3 !important; background: #f2f2f7 !important; color: var(--text-primary) !important; text-shadow: none; }
+        
         body.hide-stats .stats-ot, body.hide-stats .stats-lv { display: none !important; }
         body.hide-stats .col-name { left: 0 !important; }
-
+        
         .weekend-header { color: var(--ios-red) !important; }
-        .today-header {
-            background: #e5f1ff !important;
-            color: var(--ios-blue) !important;
-            font-weight: 600 !important;
-        }
+        .today-header { background: #e5f1ff !important; color: var(--ios-blue) !important; font-weight: 600 !important; }
 
-        tr.daily-ot-row {
-            background: #fcf9e8;
-            font-weight: 600;
-        }
-        tr.daily-ot-row td {
-            background: #fcf9e8;
-            color: #d48806;
-            border-top: 2px solid #ffe58f;
-        }
-        tr.daily-ot-row td.col-name {
-            background: #fff1b8;
-            color: #873800;
-        }
-        tr.daily-ot-row td.stats-ot, tr.daily-ot-row td.stats-lv {
-            background: #fff1b8;
-        }
+        tr.daily-ot-row { background: #fcf9e8; font-weight: 600; }
+        tr.daily-ot-row td { background: #fcf9e8; color: #d48806; border-top: 2px solid #ffe58f; }
+        tr.daily-ot-row td.col-name { background: #fff1b8; color: #873800; }
+        tr.daily-ot-row td.stats-ot, tr.daily-ot-row td.stats-lv { background: #fff1b8; }
 
-        .cell-content {
-            display: flex; align-items: center; justify-content: center;
-            width: 100%; height: 100%; min-height: 30px;
-            box-sizing: border-box;
-        }
+        .cell-content { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 30px; box-sizing: border-box; }
 
         .shift-select {
-            width: 100%; height: 30px; border: none; background: transparent;
-            font-size: 13px;
-            font-family: inherit; text-align: center; text-align-last: center;
-            appearance: none; -webkit-appearance: none; -moz-appearance: none; cursor: pointer; outline: none;
-            color: inherit; font-weight: 500;
+            width: 100%; height: 30px; border: none; background: transparent; font-size: 13px; font-family: inherit;
+            text-align: center; text-align-last: center; appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            cursor: pointer; outline: none; color: inherit; font-weight: 500;
         }
-        .shift-select:disabled {
-            opacity: 1; background: transparent; cursor: default;
-        }
+        .shift-select:disabled { opacity: 1; background: transparent; cursor: default; }
         .shift-select option { background: #ffffff; color: #1c1c1e; }
 
-        /* 預設假別顏色 */
         .shift-day { background-color: var(--bg-day); color: #000; }
         .shift-night { background-color: var(--bg-night); color: #000; }
         .shift-g { background-color: var(--bg-g); color: #000; font-weight: 600; }
@@ -555,66 +225,24 @@
         .shift-custom { background-color: var(--bg-custom-leave); color: #000; font-weight: 600; }
 
         .daily-mark-select {
-            width: 100%; height: 30px;
-            border: 1px solid var(--border-ios);
-            background: #ffffff;
-            color: var(--text-primary);
-            font-size: 13px;
-            font-weight: 600;
-            text-align: center; text-align-last: center;
-            appearance: none; -webkit-appearance: none; -moz-appearance: none;
-            cursor: pointer; outline: none;
-            border-radius: 4px;
+            width: 100%; height: 30px; border: 1px solid var(--border-ios); background: #ffffff; color: var(--text-primary);
+            font-size: 13px; font-weight: 600; text-align: center; text-align-last: center; appearance: none;
+            -webkit-appearance: none; -moz-appearance: none; cursor: pointer; outline: none; border-radius: 4px;
         }
-        .daily-mark-select:disabled {
-            opacity: 1; background: #f8f9fa; cursor: default;
-        }
+        .daily-mark-select:disabled { opacity: 1; background: #f8f9fa; cursor: default; }
         .daily-mark-select option { background: #ffffff; color: #1c1c1e; }
 
-        td.pending-edit select {
-            outline: 2px solid #ffc107;
-            background: rgba(255, 193, 7, 0.1) !important;
-            box-shadow: 0 0 12px rgba(255, 193, 7, 0.05);
-        }
+        td.pending-edit select { outline: 2px solid #ffc107; background: rgba(255, 193, 7, 0.1) !important; box-shadow: 0 0 12px rgba(255, 193, 7, 0.05); }
 
-        body.crosshair-active td.crosshair-highlight,
-        body.crosshair-active th.crosshair-highlight {
-            background-color: rgba(0, 122, 255, 0.08) !important;
-            box-shadow: none !important;
-            color: inherit !important;
-        }
-        body.crosshair-active td.crosshair-highlight select {
-            background-color: rgba(0, 122, 255, 0.08) !important;
-        }
+        body.crosshair-active td.crosshair-highlight, body.crosshair-active th.crosshair-highlight { background-color: rgba(0, 122, 255, 0.08) !important; box-shadow: none !important; color: inherit !important; }
+        body.crosshair-active td.crosshair-highlight select { background-color: rgba(0, 122, 255, 0.08) !important; }
 
         .marquee-container {
-            margin: 6px 0 6px 0;
-            border: 1px solid var(--border-ios);
-            border-radius: 12px;
-            background: #ffffff;
-            padding: 6px 0;
-            overflow: hidden;
-            position: relative;
-            white-space: nowrap;
-            box-sizing: border-box;
-            box-shadow: var(--shadow-ios);
+            margin: 6px 0 6px 0; border: 1px solid var(--border-ios); border-radius: 12px; background: #ffffff;
+            padding: 6px 0; overflow: hidden; position: relative; white-space: nowrap; box-sizing: border-box; box-shadow: var(--shadow-ios);
         }
-        .marquee-content {
-            display: inline-block;
-            padding-left: 100%;
-            animation: scrollMarquee 30s linear infinite;
-            font-weight: 500;
-            color: var(--text-primary);
-            font-size: 14px;
-        }
-        @keyframes scrollMarquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-200%); }
-        }
-
-        .extra-controls {
-            display: none;
-        }
+        .marquee-content { display: inline-block; padding-left: 100%; animation: scrollMarquee 30s linear infinite; font-weight: 500; color: var(--text-primary); font-size: 14px; }
+        @keyframes scrollMarquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-200%); } }
 
         @media screen and (max-width: 600px) {
             .btn-confirm { bottom: 20px; right: 20px; padding: 12px 22px; font-size: 15px; }
@@ -763,7 +391,7 @@
     </div>
 </div>
 
-<!-- 動態管理假別視窗 (新增) -->
+<!-- 動態管理假別視窗 -->
 <div id="leaveModal" class="login-overlay" style="display: none; z-index: 10000;">
     <div class="login-card" style="text-align: left;">
         <h2>🏷️ 管理系統假別</h2>
@@ -776,6 +404,29 @@
             <button id="saveLeaveBtn" class="login-btn" style="width: auto; padding: 8px 20px;">儲存假別設定</button>
         </div>
         <div id="leaveErrorMsg" class="login-error"></div>
+    </div>
+</div>
+
+<!-- 設定員工離職日視窗 -->
+<div id="resignationModal" class="login-overlay" style="display: none; z-index: 10000;">
+    <div class="login-card">
+        <h2>🚶 設定員工離職日</h2>
+        <div class="login-field">
+            <label for="resignationEmpSelect">選擇員工 (包含過往已離職人員)</label>
+            <select id="resignationEmpSelect">
+                <option value="">-- 請選擇員工 --</option>
+            </select>
+        </div>
+        <div class="login-field">
+            <label for="resignationDateInput">離職日 (最後上班日)</label>
+            <input type="date" id="resignationDateInput">
+            <small style="color:var(--text-muted); display:block; margin-top:4px;">提示：若要取消離職，請將日期留空並儲存。離職日次月起該員工將不顯示於班表中。</small>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button id="cancelResignationBtn" class="login-btn" style="background-color: #6c757d;">取消</button>
+            <button id="saveResignationBtn" class="login-btn" style="background-color: #d97706;">儲存設定</button>
+        </div>
+        <div id="resignationErrorMsg" class="login-error"></div>
     </div>
 </div>
 
@@ -869,6 +520,7 @@
             <button id="editMarqueeBtn" class="edit-marquee-btn" style="display:none;">📝 編輯跑馬燈</button>
             <button id="editLeaveBtn" class="edit-leave-btn" style="display:none;">🏷️ 管理假別</button>
             <button id="editEmployeeBtn" class="edit-employee-btn" style="display:none;">👥 管理班表人員</button>
+            <button id="editResignationBtn" class="edit-resignation-btn" style="display:none;">🚶 設定離職</button>
             <button id="resetPwdBtn" class="edit-employee-btn" style="display:none; color: var(--ios-red);">🔑 重置人員密碼</button>
             <button id="logoutBtn" class="logout-btn">登出</button>
         </div>
@@ -901,23 +553,13 @@
         S4: ["陳喬志","楊代億","廖曉彤","蔡靜儀","賴建亦","施榮傑","陰其德","黃譯鋒","楊雅婷","羅啟倫","埃爾默","拉斯特","雷伊","漢斯","達利斯","甘達","特拉多","達爾文"]
     };
 
-    // 系統預設假別代碼清單
     const defaultLeaveOptions = ['特', '病', '事', '生', '颱', '返', '差', '曠', '婚', '喪', '公', '產', '陪', '補'];
 
-    const squadManagers = {
-        S1: "方慎之",
-        S2: "黃正忠",
-        S3: "陳文全",
-        S4: "陳喬志"
-    };
-
+    const squadManagers = { S1: "方慎之", S2: "黃正忠", S3: "陳文全", S4: "陳喬志" };
     const superManager = "林素瑛";
     let currentMode = 'edit';
 
-    function isManagerOf(squad, user) {
-        return user === squadManagers[squad] || user === superManager;
-    }
-
+    function isManagerOf(squad, user) { return user === squadManagers[squad] || user === superManager; }
     const weekDaysTW = ["日", "一", "二", "三", "四", "五", "六"];
 
     let cloudData = { shifts: {}, passwords: {}, otLimits: {}, settings: {} };
@@ -1011,13 +653,20 @@
     const cancelEmpBtn = document.getElementById('cancelEmpBtn');
     const empErrorMsg = document.getElementById('empErrorMsg');
 
-    // 動態假別 UI 元素
     const editLeaveBtn = document.getElementById('editLeaveBtn');
     const leaveModal = document.getElementById('leaveModal');
     const leaveListInput = document.getElementById('leaveListInput');
     const saveLeaveBtn = document.getElementById('saveLeaveBtn');
     const cancelLeaveBtn = document.getElementById('cancelLeaveBtn');
     const leaveErrorMsg = document.getElementById('leaveErrorMsg');
+
+    const editResignationBtn = document.getElementById('editResignationBtn');
+    const resignationModal = document.getElementById('resignationModal');
+    const resignationEmpSelect = document.getElementById('resignationEmpSelect');
+    const resignationDateInput = document.getElementById('resignationDateInput');
+    const saveResignationBtn = document.getElementById('saveResignationBtn');
+    const cancelResignationBtn = document.getElementById('cancelResignationBtn');
+    const resignationErrorMsg = document.getElementById('resignationErrorMsg');
 
     const resetPwdBtn = document.getElementById('resetPwdBtn');
     const resetPwdModal = document.getElementById('resetPwdModal');
@@ -1040,6 +689,7 @@
             editMarqueeBtn.style.display = 'none';
             editLeaveBtn.style.display = 'none';
             editEmployeeBtn.style.display = 'none';
+            editResignationBtn.style.display = 'none';
             resetPwdBtn.style.display = 'none';
             confirmBtn.style.display = 'none';
         } else {
@@ -1067,8 +717,7 @@
         if (squad && squadEmployeesDefault[squad]) {
             squadEmployeesDefault[squad].forEach(emp => {
                 let opt = document.createElement('option');
-                opt.value = emp;
-                opt.textContent = emp;
+                opt.value = emp; opt.textContent = emp;
                 loginNameSelect.appendChild(opt);
             });
         }
@@ -1076,60 +725,39 @@
     });
 
     superLoginBtn.addEventListener('click', function() {
-        superPasswordInput.value = '';
-        superLoginErrorMsg.style.display = 'none';
-        superLoginModal.style.display = 'flex';
+        superPasswordInput.value = ''; superLoginErrorMsg.style.display = 'none'; superLoginModal.style.display = 'flex';
     });
-
-    cancelSuperLoginBtn.addEventListener('click', function() {
-        superLoginModal.style.display = 'none';
-    });
+    cancelSuperLoginBtn.addEventListener('click', () => superLoginModal.style.display = 'none');
 
     confirmSuperLoginBtn.addEventListener('click', async function() {
         const inputPwd = superPasswordInput.value;
         const mode = superModeSelect.value;
         if (!inputPwd) {
-            superLoginErrorMsg.textContent = "請輸入密碼！";
-            superLoginErrorMsg.style.display = 'block';
-            return;
+            superLoginErrorMsg.textContent = "請輸入密碼！"; superLoginErrorMsg.style.display = 'block'; return;
         }
         showSync();
         await fetchCloudData();
         const correctPwd = getUserPassword(superManager);
         if (inputPwd === correctPwd) {
-            currentUser = superManager;
-            currentSquad = 'S1';
-            currentViewSquad = 'S1';
-            currentMode = mode;
+            currentUser = superManager; currentSquad = 'S1'; currentViewSquad = 'S1'; currentMode = mode;
             sessionStorage.setItem('schedule_current_squad', 'S1');
             sessionStorage.setItem('schedule_current_user', superManager);
             sessionStorage.setItem('schedule_current_mode', mode);
-            superLoginErrorMsg.style.display = 'none';
-            superPasswordInput.value = '';
-            superLoginModal.style.display = 'none';
-            loginOverlay.style.display = 'none';
-            mainApp.style.display = 'block';
-            userInfoDisplay.textContent = `👤 ${superManager} (總管理員)`;
-            viewSquadSelect.value = 'S1';
-            applyModeUI();
-            applyMarqueeSettings();
-            updateFormStatusUI();
-            updateHighlightBtnUI();
-            renderTable();
+            superLoginErrorMsg.style.display = 'none'; superPasswordInput.value = ''; superLoginModal.style.display = 'none';
+            loginOverlay.style.display = 'none'; mainApp.style.display = 'block';
+            userInfoDisplay.textContent = `👤 ${superManager} (總管理員)`; viewSquadSelect.value = 'S1';
+            applyModeUI(); applyMarqueeSettings(); updateFormStatusUI(); updateHighlightBtnUI(); renderTable();
         } else {
-            superLoginErrorMsg.textContent = "密碼錯誤！";
-            superLoginErrorMsg.style.display = 'block';
+            superLoginErrorMsg.textContent = "密碼錯誤！"; superLoginErrorMsg.style.display = 'block';
         }
         hideSync();
     });
 
-    // ===== Supabase 資料讀取（依當前選擇年份與月份精準過濾） =====
     async function fetchCloudData() {
         showSync();
         try {
             const selectedYear = yearSelect && yearSelect.value ? yearSelect.value : new Date().getFullYear();
             const selectedMonth = monthSelect && monthSelect.value ? monthSelect.value : (new Date().getMonth() + 1);
-
             const shiftPattern = `%_${selectedYear}_${selectedMonth}_%`;
 
             const [shiftsRes, passwordsRes, otLimitsRes, settingsRes] = await Promise.all([
@@ -1144,146 +772,119 @@
                 if (res && res.error) console.error('讀取失敗:', res.error);
                 if (res && res.data) {
                     res.data.forEach(row => { 
-                        if (row.key !== null && row.key !== undefined) {
-                            map[String(row.key).trim()] = row.value; 
-                        }
+                        if (row.key !== null && row.key !== undefined) map[String(row.key).trim()] = row.value; 
                     });
                 }
                 return map;
             };
 
             cloudData = {
-                shifts: toMap(shiftsRes),
-                passwords: toMap(passwordsRes),
-                otLimits: toMap(otLimitsRes),
-                settings: toMap(settingsRes)
+                shifts: toMap(shiftsRes), passwords: toMap(passwordsRes), otLimits: toMap(otLimitsRes), settings: toMap(settingsRes)
             };
 
             if (cloudData.settings) {
-                if (cloudData.settings['form_status'] && !cloudData.settings['S4_form_status']) {
-                    cloudData.settings['S4_form_status'] = cloudData.settings['form_status'];
-                }
-                if (cloudData.settings['dailyMarks'] && !cloudData.settings['S4_dailyMarks']) {
-                    cloudData.settings['S4_dailyMarks'] = cloudData.settings['dailyMarks'];
-                }
+                if (cloudData.settings['form_status'] && !cloudData.settings['S4_form_status']) cloudData.settings['S4_form_status'] = cloudData.settings['form_status'];
+                if (cloudData.settings['dailyMarks'] && !cloudData.settings['S4_dailyMarks']) cloudData.settings['S4_dailyMarks'] = cloudData.settings['dailyMarks'];
                 ['S1','S2','S3','S4'].forEach(sq => {
                     const key = sq + '_dailyMarks';
                     if (cloudData.settings[key]) {
-                        try {
-                            cloudData.settings[key] = typeof cloudData.settings[key] === 'string' 
-                                ? JSON.parse(cloudData.settings[key]) 
-                                : cloudData.settings[key];
-                        } catch(e) { cloudData.settings[key] = {}; }
-                    } else {
-                        cloudData.settings[key] = {};
-                    }
+                        try { cloudData.settings[key] = typeof cloudData.settings[key] === 'string' ? JSON.parse(cloudData.settings[key]) : cloudData.settings[key]; } catch(e) { cloudData.settings[key] = {}; }
+                    } else { cloudData.settings[key] = {}; }
                 });
             }
             if (!cloudData.otLimits) cloudData.otLimits = {};
-        } catch (err) {
-            console.error("雲端讀取失敗", err);
-        } finally {
-            hideSync();
-        }
+        } catch (err) { console.error("雲端讀取失敗", err); } finally { hideSync(); }
     }
 
-    // ===== Supabase 資料寫入 =====
     async function postCloudData(payload) {
         showSync();
         try {
-            const action = payload.action;
-            let error = null;
-
+            const action = payload.action; let error = null;
             if (action === 'saveShift') {
-                const { error: err1 } = await supabaseClient
-                    .from('shifts')
-                    .upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' });
+                const { error: err1 } = await supabaseClient.from('shifts').upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' });
                 error = err1;
-                if (payload.oldValue !== undefined) {
-                    await logShiftChange(payload.key, payload.oldValue, payload.value, payload.user, payload.timestamp);
-                }
+                if (payload.oldValue !== undefined) await logShiftChange(payload.key, payload.oldValue, payload.value, payload.user, payload.timestamp);
             } else if (action === 'savePassword') {
-                const { error: err2 } = await supabaseClient
-                    .from('passwords')
-                    .upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' });
-                error = err2;
+                const { error: err2 } = await supabaseClient.from('passwords').upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' }); error = err2;
             } else if (action === 'saveOtLimit') {
-                const { error: err3 } = await supabaseClient
-                    .from('ot_limits')
-                    .upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' });
-                error = err3;
+                const { error: err3 } = await supabaseClient.from('ot_limits').upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' }); error = err3;
             } else if (action === 'saveSetting') {
-                const { error: err4 } = await supabaseClient
-                    .from('settings')
-                    .upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' });
-                error = err4;
+                const { error: err4 } = await supabaseClient.from('settings').upsert({ key: payload.key, value: payload.value }, { onConflict: 'key' }); error = err4;
             }
-
             if (error) console.error('雲端寫入失敗', error);
-        } catch (err) {
-            console.error("雲端寫入失敗", err);
-        } finally {
-            hideSync();
-        }
+        } catch (err) { console.error("雲端寫入失敗", err); } finally { hideSync(); }
     }
 
     async function logShiftChange(key, oldValue, newValue, user, timestamp) {
         const parts = key.split('_');
-        const squad = parts[0] || '';
-        const year = parts[2] || '';
-        const month = parts[3] || '';
-        const empName = parts[4] || '';
-        const day = parts[5] || '';
-
+        const squad = parts[0] || ''; const year = parts[2] || ''; const month = parts[3] || '';
+        const empName = parts[4] || ''; const day = parts[5] || '';
         const { error } = await supabaseClient.from('change_logs').insert({
-            ts: timestamp,
-            user_name: user,
-            squad: squad,
-            year: year,
-            month: month,
-            employee: empName,
-            day: day,
-            old_value: oldValue,
-            new_value: newValue,
-            key: key
+            ts: timestamp, user_name: user, squad: squad, year: year, month: month,
+            employee: empName, day: day, old_value: oldValue, new_value: newValue, key: key
         });
         if (error) console.error('寫入變更紀錄失敗', error);
     }
 
-    function getUserPassword(empName) {
-        return (cloudData.passwords && cloudData.passwords[empName]) ? cloudData.passwords[empName] : "0000";
-    }
+    function getUserPassword(empName) { return (cloudData.passwords && cloudData.passwords[empName]) ? cloudData.passwords[empName] : "0000"; }
+    function isFormOpen(squad) { return !(cloudData.settings && cloudData.settings[squad + '_form_status'] === 'closed'); }
+    function getDailyMarks(squad) { return (cloudData.settings && cloudData.settings[squad + '_dailyMarks']) ? cloudData.settings[squad + '_dailyMarks'] : {}; }
 
-    function isFormOpen(squad) {
-        const key = squad + '_form_status';
-        return !(cloudData.settings && cloudData.settings[key] === 'closed');
-    }
-
-    function getDailyMarks(squad) {
-        const key = squad + '_dailyMarks';
-        return (cloudData.settings && cloudData.settings[key]) ? cloudData.settings[key] : {};
-    }
-
-    function getEmployeeList(squad) {
+    // 取得所有員工名單 (不受離職過濾，用於管理列表)
+    function getRawEmployeeList(squad) {
         const key = squad + '_employees';
         if (cloudData.settings && cloudData.settings[key]) {
             try {
-                const parsed = typeof cloudData.settings[key] === 'string' 
-                    ? JSON.parse(cloudData.settings[key]) 
-                    : cloudData.settings[key];
+                const parsed = typeof cloudData.settings[key] === 'string' ? JSON.parse(cloudData.settings[key]) : cloudData.settings[key];
                 if (Array.isArray(parsed) && parsed.length > 0) return parsed;
             } catch(e) { }
         }
         return squadEmployeesDefault[squad] || [];
     }
 
-    // 取得動態自訂假別清單
+    // 取得離職日期對應表
+    function getResignationDates() {
+        if (cloudData.settings && cloudData.settings['resignationDates']) {
+            try {
+                const parsed = typeof cloudData.settings['resignationDates'] === 'string' ? JSON.parse(cloudData.settings['resignationDates']) : cloudData.settings['resignationDates'];
+                if (parsed && typeof parsed === 'object') return parsed;
+            } catch(e) { }
+        }
+        return {};
+    }
+
+    // 判斷該員工在指定日期是否已離職
+    function isEmployeeResigned(empName, year, month, day) {
+        const resDates = getResignationDates();
+        if (resDates[empName]) {
+            const [rY, rM, rD] = resDates[empName].split('-').map(Number);
+            const viewDate = new Date(year, month - 1, day);
+            const resDate = new Date(rY, rM - 1, rD);
+            return viewDate > resDate;
+        }
+        return false;
+    }
+
+    // 取得供排表與統計用的員工名單 (自動濾除離職次月後的員工)
+    function getEmployeeList(squad, year, month) {
+        const rawList = getRawEmployeeList(squad);
+        if (!year || !month) return rawList;
+        const resDates = getResignationDates();
+        return rawList.filter(emp => {
+            const resDateStr = resDates[emp];
+            if (!resDateStr) return true; // 未設定離職日
+            const [rYear, rMonth, rDay] = resDateStr.split('-').map(Number);
+            const viewValue = year * 12 + month;
+            const resValue = rYear * 12 + rMonth;
+            // 只要瀏覽月份晚於離職的月份，就不顯示 (例如 10月離職，11月起隱藏)
+            return viewValue <= resValue;
+        });
+    }
+
     function getLeaveOptions() {
         if (cloudData.settings && cloudData.settings['custom_leave_options']) {
             try {
-                const parsed = typeof cloudData.settings['custom_leave_options'] === 'string' 
-                    ? JSON.parse(cloudData.settings['custom_leave_options']) 
-                    : cloudData.settings['custom_leave_options'];
+                const parsed = typeof cloudData.settings['custom_leave_options'] === 'string' ? JSON.parse(cloudData.settings['custom_leave_options']) : cloudData.settings['custom_leave_options'];
                 if (Array.isArray(parsed) && parsed.length > 0) return parsed;
             } catch(e) { }
         }
@@ -1321,48 +922,32 @@
 
     highlightBtn.addEventListener('click', function() {
         if (!currentUser || !isManagerOf(currentSquad, currentUser)) return;
-        crosshairEnabled = !crosshairEnabled;
-        updateHighlightBtnUI();
+        crosshairEnabled = !crosshairEnabled; updateHighlightBtnUI();
     });
 
     const tableContainer = document.querySelector('.table-container');
     tableContainer.addEventListener('mouseover', function(e) {
         if (!crosshairEnabled || currentMode === 'view') return;
-        const targetCell = e.target.closest('th, td');
-        if (!targetCell) return;
-
+        const targetCell = e.target.closest('th, td'); if (!targetCell) return;
         document.querySelectorAll('.crosshair-highlight').forEach(el => el.classList.remove('crosshair-highlight'));
-
         const targetRow = targetCell.parentElement;
         if (targetRow) {
             Array.from(targetRow.cells).forEach(c => {
-                if (c.classList.contains('shift-day') || c.classList.contains('shift-night')) {
-                    c.classList.add('crosshair-highlight');
-                }
+                if (c.classList.contains('shift-day') || c.classList.contains('shift-night')) c.classList.add('crosshair-highlight');
             });
         }
-
-        const rect = targetCell.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-
+        const rect = targetCell.getBoundingClientRect(); const centerX = rect.left + rect.width / 2;
         const table = document.getElementById('scheduleTable');
         for (let i = 0; i < table.rows.length; i++) {
-            const row = table.rows[i];
-            let closestCell = null;
-            let minDist = Infinity;
+            const row = table.rows[i]; let closestCell = null; let minDist = Infinity;
             for (let j = 0; j < row.cells.length; j++) {
                 const cellRect = row.cells[j].getBoundingClientRect();
                 const cellCenterX = cellRect.left + cellRect.width / 2;
                 const dist = Math.abs(cellCenterX - centerX);
-                if (dist < minDist) {
-                    minDist = dist;
-                    closestCell = row.cells[j];
-                }
+                if (dist < minDist) { minDist = dist; closestCell = row.cells[j]; }
             }
             if (closestCell) {
-                if (closestCell.classList.contains('shift-day') || closestCell.classList.contains('shift-night')) {
-                    closestCell.classList.add('crosshair-highlight');
-                }
+                if (closestCell.classList.contains('shift-day') || closestCell.classList.contains('shift-night')) closestCell.classList.add('crosshair-highlight');
             }
         }
     });
@@ -1380,8 +965,7 @@
         if (!cloudData.settings) cloudData.settings = {};
         cloudData.settings[key] = nextState;
         postCloudData({ action: 'saveSetting', key: key, value: nextState });
-        updateFormStatusUI();
-        renderTable();
+        updateFormStatusUI(); renderTable();
     });
 
     function getS4Default(year, month, day) {
@@ -1409,8 +993,7 @@
             if (s4Val === '夜') return '日';
             return '';
         }
-        const d = new Date(year, month-1, day);
-        d.setDate(d.getDate() - 2);
+        const d = new Date(year, month-1, day); d.setDate(d.getDate() - 2);
         const s2Val = getS4Default(d.getFullYear(), d.getMonth()+1, d.getDate());
         if (squad === 'S2') return s2Val;
         if (s2Val === '日') return '夜';
@@ -1419,7 +1002,7 @@
     }
 
     function calculateTotalClassStats(squad, year, month, daysInMonth) {
-        const empList = getEmployeeList(squad);
+        const empList = getEmployeeList(squad, year, month);
         if (!empList) return;
         let grandTotalOt = 0, grandTotalLv = 0, grandTotalUa = 0;
         const currentLeaveOpts = getLeaveOptions();
@@ -1429,12 +1012,18 @@
                 const shiftKey = `${squad}_shift_${year}_${month}_${empName}_${i}`;
                 const defaultShift = getDefaultShift(squad, year, month, i);
                 let val;
-                if (pendingChanges[shiftKey] !== undefined) {
-                    val = pendingChanges[shiftKey].newValue;
+                
+                if (isEmployeeResigned(empName, year, month, i)) {
+                    val = '';
                 } else {
-                    const savedValue = (cloudData.shifts) ? cloudData.shifts[shiftKey] : undefined;
-                    val = (savedValue !== undefined && savedValue !== null) ? savedValue : defaultShift;
+                    if (pendingChanges[shiftKey] !== undefined) {
+                        val = pendingChanges[shiftKey].newValue;
+                    } else {
+                        const savedValue = (cloudData.shifts) ? cloudData.shifts[shiftKey] : undefined;
+                        val = (savedValue !== undefined && savedValue !== null) ? savedValue : defaultShift;
+                    }
                 }
+
                 if (val === 'G') grandTotalOt++;
                 if (currentLeaveOpts.includes(val)) grandTotalLv++;
                 if (val === '未') grandTotalUa++;
@@ -1446,25 +1035,26 @@
     }
 
     function calculateDailyOtStats(squad, year, month, daysInMonth) {
-        const empList = getEmployeeList(squad);
+        const empList = getEmployeeList(squad, year, month);
         if (!empList) return;
         for (let i = 1; i <= daysInMonth; i++) {
             const dailyElem = document.getElementById(`daily_ot_${squad}_${year}_${month}_${i}`);
             if (!dailyElem) continue;
-            const defaultShift = getDefaultShift(squad, year, month, i);
-            if (defaultShift !== '') {
+            const baseDefaultShift = getDefaultShift(squad, year, month, i);
+            if (baseDefaultShift !== '') {
                 dailyElem.textContent = '';
                 continue;
             }
             let dailyOtCount = 0;
             empList.forEach(empName => {
+                if (isEmployeeResigned(empName, year, month, i)) return;
                 const shiftKey = `${squad}_shift_${year}_${month}_${empName}_${i}`;
                 let val;
                 if (pendingChanges[shiftKey] !== undefined) {
                     val = pendingChanges[shiftKey].newValue;
                 } else {
                     const savedValue = (cloudData.shifts) ? cloudData.shifts[shiftKey] : undefined;
-                    val = (savedValue !== undefined && savedValue !== null) ? savedValue : defaultShift;
+                    val = (savedValue !== undefined && savedValue !== null) ? savedValue : baseDefaultShift;
                 }
                 if (val === 'G') dailyOtCount++;
             });
@@ -1473,24 +1063,13 @@
     }
 
     function updateConfirmBtnState() {
-        if (currentMode === 'view') {
-            confirmBtn.style.display = 'none';
-            return;
-        }
-        if (!currentSquad || !currentViewSquad || currentViewSquad !== currentSquad) {
-            confirmBtn.style.display = 'none';
-            return;
-        }
-        const isManager = isManagerOf(currentSquad, currentUser);
-        if (isManager) {
-            confirmBtn.style.display = 'none';
-            return;
+        if (currentMode === 'view' || !currentSquad || !currentViewSquad || currentViewSquad !== currentSquad || isManagerOf(currentSquad, currentUser)) {
+            confirmBtn.style.display = 'none'; return;
         }
         const count = Object.keys(pendingChanges).length;
         if (count > 0) {
             confirmBtn.innerHTML = `✔ Confirm / 確認儲存 (${count})`;
-            confirmBtn.style.display = 'block';
-            confirmBtn.disabled = false;
+            confirmBtn.style.display = 'block'; confirmBtn.disabled = false;
         } else {
             confirmBtn.style.display = 'none';
         }
@@ -1498,8 +1077,7 @@
 
     function showConfirmModal(message) {
         return new Promise((resolve) => {
-            confirmModalText.textContent = message;
-            confirmModal.style.display = 'flex';
+            confirmModalText.textContent = message; confirmModal.style.display = 'flex';
             confirmModalYes.onclick = () => { confirmModal.style.display = 'none'; resolve(true); };
             confirmModalNo.onclick = () => { confirmModal.style.display = 'none'; resolve(false); };
             confirmModal.onclick = (e) => { if (e.target === confirmModal) { confirmModal.style.display = 'none'; resolve(false); } };
@@ -1510,41 +1088,26 @@
     successModal.addEventListener('click', (e) => { if (e.target === successModal) successModal.style.display = 'none'; });
 
     confirmBtn.addEventListener('click', async function() {
-        const keys = Object.keys(pendingChanges);
-        if (keys.length === 0) return;
-        const confirmSave = await showConfirmModal(
-            `Are you sure you want to save the ${keys.length} pending change(s)? / 確定要儲存目前 ${keys.length} 筆異動資料嗎？`
-        );
+        const keys = Object.keys(pendingChanges); if (keys.length === 0) return;
+        const confirmSave = await showConfirmModal(`Are you sure you want to save the ${keys.length} pending change(s)? / 確定要儲存目前 ${keys.length} 筆異動資料嗎？`);
         if (!confirmSave) return;
-
-        showSync();
-        confirmBtn.disabled = true;
+        showSync(); confirmBtn.disabled = true;
         try {
             const promises = [];
             for (const [key, change] of Object.entries(pendingChanges)) {
                 promises.push(postCloudData({
-                    action: 'saveShift',
-                    key: key,
-                    value: change.newValue,
-                    oldValue: change.oldValue,
-                    user: currentUser,
-                    timestamp: getTaipeiTimeString()
+                    action: 'saveShift', key: key, value: change.newValue, oldValue: change.oldValue,
+                    user: currentUser, timestamp: getTaipeiTimeString()
                 }));
                 cloudData.shifts[key] = change.newValue;
             }
             await Promise.all(promises);
             pendingChanges = {};
             document.querySelectorAll('td.pending-edit').forEach(el => el.classList.remove('pending-edit'));
-            updateConfirmBtnState();
-            renderTable();
+            updateConfirmBtnState(); renderTable();
             successModal.style.display = 'flex';
-        } catch (err) {
-            console.error("儲存異常", err);
-            alert("❌ Data save failed. / 資料儲存失敗！");
-        } finally {
-            hideSync();
-            confirmBtn.disabled = false;
-        }
+        } catch (err) { console.error("儲存異常", err); alert("❌ Data save failed. / 資料儲存失敗！");
+        } finally { hideSync(); confirmBtn.disabled = false; }
     });
 
     function renderTable() {
@@ -1555,23 +1118,20 @@
         const isManagerOfMy = isManagerOf(currentSquad, currentUser);
         const formOpen = isFormOpen(viewSquad);
 
-        updateFormStatusUI();
-        updateHighlightBtnUI();
-        applyModeUI();
-        applyMarqueeSettings();
-
+        updateFormStatusUI(); updateHighlightBtnUI(); applyModeUI(); applyMarqueeSettings();
         let readOnly = (currentMode === 'view');
+        
+        const year = parseInt(yearSelect.value);
+        const month = parseInt(monthSelect.value);
+        const daysInMonth = new Date(year, month, 0).getDate();
 
-        let allEmployees = getEmployeeList(viewSquad);
+        let allEmployees = getEmployeeList(viewSquad, year, month);
         let visibleEmployees;
         if (currentMode === 'view') {
             visibleEmployees = allEmployees;
         } else {
-            if (isMySquad) {
-                visibleEmployees = isManagerOfMy ? allEmployees : [currentUser];
-            } else {
-                visibleEmployees = allEmployees;
-            }
+            if (isMySquad) visibleEmployees = isManagerOfMy ? allEmployees : [currentUser];
+            else visibleEmployees = allEmployees;
         }
 
         if (currentMode === 'edit') {
@@ -1579,28 +1139,25 @@
             editMarqueeBtn.style.display = isManagerOfView ? '' : 'none';
             editLeaveBtn.style.display = isManagerOfView ? '' : 'none';
             editEmployeeBtn.style.display = isManagerOfView ? '' : 'none';
+            editResignationBtn.style.display = isManagerOfView ? '' : 'none';
             resetPwdBtn.style.display = isManagerOfView ? '' : 'none';
         } else {
             otLimitGroup.style.display = 'none';
             editMarqueeBtn.style.display = 'none';
             editLeaveBtn.style.display = 'none';
             editEmployeeBtn.style.display = 'none';
+            editResignationBtn.style.display = 'none';
             resetPwdBtn.style.display = 'none';
         }
 
         const defaultMarquee = `※"G"→加班；"C"→加班費1倍；"換"→換班日(不加班)；"歲"→歲修(不上班)；"旺"→尾牙(不上班)。`;
-        if (cloudData.settings && cloudData.settings['marqueeText']) {
-            marqueeText.textContent = cloudData.settings['marqueeText'];
-        } else {
+        if (cloudData.settings && cloudData.settings['marqueeText']) marqueeText.textContent = cloudData.settings['marqueeText'];
+        else {
             if (!cloudData.settings) cloudData.settings = {};
             cloudData.settings['marqueeText'] = defaultMarquee;
             postCloudData({ action: 'saveSetting', key: 'marqueeText', value: defaultMarquee });
             marqueeText.textContent = defaultMarquee;
         }
-
-        const year = parseInt(yearSelect.value);
-        const month = parseInt(monthSelect.value);
-        const daysInMonth = new Date(year, month, 0).getDate();
 
         let limitKey = `${viewSquad}_otlimit_${year}_${month}`;
         let limitVal = (cloudData.otLimits && cloudData.otLimits[limitKey] !== undefined) ? cloudData.otLimits[limitKey] : '';
@@ -1620,16 +1177,10 @@
             <th class="stats-lv" rowspan="3"><div class="cell-content">當月<br>請假</div></th>
             <th class="col-name"><div class="cell-content">${viewSquad}</div></th>
         `;
-        let trDate = document.createElement('tr');
-        trDate.innerHTML = `<th class="col-name"><div class="cell-content">日期</div></th>`;
-        let trDay = document.createElement('tr');
-        trDay.innerHTML = `<th class="col-name"><div class="cell-content">星期</div></th>`;
+        let trDate = document.createElement('tr'); trDate.innerHTML = `<th class="col-name"><div class="cell-content">日期</div></th>`;
+        let trDay = document.createElement('tr'); trDay.innerHTML = `<th class="col-name"><div class="cell-content">星期</div></th>`;
 
-        const today = new Date();
-        const todayY = today.getFullYear();
-        const todayM = today.getMonth() + 1;
-        const todayD = today.getDate();
-
+        const today = new Date(); const todayY = today.getFullYear(); const todayM = today.getMonth() + 1; const todayD = today.getDate();
         const dailyMarks = getDailyMarks(viewSquad);
 
         for (let i = 1; i <= daysInMonth; i++) {
@@ -1639,41 +1190,28 @@
             const isToday = (year === todayY && month === todayM && i === todayD);
 
             let thMark = document.createElement('th');
-            let selectMark = document.createElement('select');
-            selectMark.className = 'daily-mark-select';
+            let selectMark = document.createElement('select'); selectMark.className = 'daily-mark-select';
             ['', 'C', '颱', '豪', '歲', '旺', '換'].forEach(opt => {
-                let option = document.createElement('option');
-                option.value = opt;
-                option.textContent = opt;
-                selectMark.appendChild(option);
+                let option = document.createElement('option'); option.value = opt; option.textContent = opt; selectMark.appendChild(option);
             });
             selectMark.value = dailyMarks[markKey] || '';
             selectMark.disabled = (currentMode === 'view') ? true : !(isManagerOfView);
             selectMark.addEventListener('change', function() {
                 if (currentMode === 'view' || !isManagerOfView) return;
-                const newMark = this.value;
-                dailyMarks[markKey] = newMark;
+                dailyMarks[markKey] = this.value;
                 cloudData.settings[viewSquad + '_dailyMarks'] = dailyMarks;
                 postCloudData({ action: 'saveSetting', key: viewSquad + '_dailyMarks', value: JSON.stringify(dailyMarks) });
             });
-            thMark.appendChild(selectMark);
-            trMark.appendChild(thMark);
+            thMark.appendChild(selectMark); trMark.appendChild(thMark);
 
-            let thDate = document.createElement('th');
-            thDate.innerHTML = `<div class="cell-content">${i}</div>`;
-            if (isToday) thDate.classList.add('today-header');
-            trDate.appendChild(thDate);
-
-            let thDay = document.createElement('th');
-            thDay.innerHTML = `<div class="cell-content">${weekDaysTW[dayOfWeek]}</div>`;
+            let thDate = document.createElement('th'); thDate.innerHTML = `<div class="cell-content">${i}</div>`;
+            if (isToday) thDate.classList.add('today-header'); trDate.appendChild(thDate);
+            
+            let thDay = document.createElement('th'); thDay.innerHTML = `<div class="cell-content">${weekDaysTW[dayOfWeek]}</div>`;
             if (dayOfWeek === 0 || dayOfWeek === 6) thDay.classList.add('weekend-header');
-            if (isToday) thDay.classList.add('today-header');
-            trDay.appendChild(thDay);
+            if (isToday) thDay.classList.add('today-header'); trDay.appendChild(thDay);
         }
-
-        thead.appendChild(trMark);
-        thead.appendChild(trDate);
-        thead.appendChild(trDay);
+        thead.appendChild(trMark); thead.appendChild(trDate); thead.appendChild(trDay);
 
         const currentLeaveOpts = getLeaveOptions();
 
@@ -1689,70 +1227,69 @@
 
             for (let i = 1; i <= daysInMonth; i++) {
                 let td = document.createElement('td');
-                const defaultShift = getDefaultShift(viewSquad, year, month, i);
+                const baseDefaultShift = getDefaultShift(viewSquad, year, month, i);
+                const isResigned = isEmployeeResigned(empName, year, month, i);
                 const shiftKey = `${viewSquad}_shift_${year}_${month}_${empName}_${i}`;
-                const savedValue = (cloudData.shifts) ? cloudData.shifts[shiftKey] : undefined;
-                let finalValue = (savedValue !== undefined && savedValue !== null) ? savedValue : defaultShift;
-                if (pendingChanges[shiftKey] !== undefined) {
-                    finalValue = pendingChanges[shiftKey].newValue;
+                
+                let finalValue;
+                if (isResigned) {
+                    finalValue = '';
+                } else {
+                    const savedValue = (cloudData.shifts) ? cloudData.shifts[shiftKey] : undefined;
+                    finalValue = (savedValue !== undefined && savedValue !== null) ? savedValue : baseDefaultShift;
+                    if (pendingChanges[shiftKey] !== undefined) {
+                        finalValue = pendingChanges[shiftKey].newValue;
+                    }
                 }
 
-                let select = document.createElement('select');
-                select.className = 'shift-select';
-
+                let select = document.createElement('select'); select.className = 'shift-select';
                 const isSelf = (empName === currentUser);
                 const canEditThisRow = isManagerOfView || (isMySquad && isSelf);
 
-                if (readOnly || !formOpen || !canEditThisRow) {
+                if (readOnly || !formOpen || !canEditThisRow || isResigned) {
                     select.disabled = true;
                 }
 
                 let baseOptions;
-                if (defaultShift === '') {
+                if (isResigned) {
+                    baseOptions = [''];
+                } else if (baseDefaultShift === '') {
                     baseOptions = ['', 'G', '未'];
                 } else {
-                    // 動態載入使用者自訂的假別
-                    baseOptions = [defaultShift, ...currentLeaveOpts];
+                    baseOptions = [baseDefaultShift, ...currentLeaveOpts];
                 }
 
-                if (!isManagerOfView) {
-                    baseOptions = baseOptions.filter(opt => opt !== '未');
-                }
-                if (finalValue !== '' && !baseOptions.includes(finalValue)) {
-                    baseOptions.push(finalValue);
-                }
+                if (!isManagerOfView && !isResigned) baseOptions = baseOptions.filter(opt => opt !== '未');
+                if (finalValue !== '' && !baseOptions.includes(finalValue)) baseOptions.push(finalValue);
+                
                 baseOptions.forEach(opt => {
-                    let option = document.createElement('option');
-                    option.value = opt;
-                    option.textContent = opt;
-                    if (opt === finalValue) option.selected = true;
-                    select.appendChild(option);
+                    let option = document.createElement('option'); option.value = opt; option.textContent = opt;
+                    if (opt === finalValue) option.selected = true; select.appendChild(option);
                 });
 
                 select.addEventListener('change', function() {
-                    if (readOnly || !formOpen || !canEditThisRow) return;
+                    if (readOnly || !formOpen || !canEditThisRow || isResigned) return;
                     const newVal = this.value;
                     const limitVal = otLimitSelect.value;
-                    if (newVal === 'G' && defaultShift === '' && limitVal !== '') {
+                    
+                    if (newVal === 'G' && baseDefaultShift === '' && limitVal !== '') {
                         const limit = parseInt(limitVal, 10);
                         let otherOtCount = 0;
-                        let empList = getEmployeeList(viewSquad);
+                        let empList = getEmployeeList(viewSquad, year, month);
                         empList.forEach(otherEmp => {
-                            if (otherEmp === empName) return;
+                            if (otherEmp === empName || isEmployeeResigned(otherEmp, year, month, i)) return;
                             const key = `${viewSquad}_shift_${year}_${month}_${otherEmp}_${i}`;
-                            const def = getDefaultShift(viewSquad, year, month, i);
                             let val;
                             if (pendingChanges[key] !== undefined) val = pendingChanges[key].newValue;
                             else {
-                                const saved = (cloudData.shifts && cloudData.shifts[key] !== undefined) ? cloudData.shifts[key] : def;
+                                const saved = (cloudData.shifts && cloudData.shifts[key] !== undefined) ? cloudData.shifts[key] : baseDefaultShift;
                                 val = saved;
                             }
                             if (val === 'G') otherOtCount++;
                         });
                         if (otherOtCount >= limit) {
                             alert(`${month}月${i}日 (非上班日) 加班人數已達上限 (${limit} 人)！`);
-                            this.value = finalValue;
-                            return;
+                            this.value = finalValue; return;
                         }
                     }
 
@@ -1760,22 +1297,11 @@
                         const oldValue = finalValue;
                         if (!cloudData.shifts) cloudData.shifts = {};
                         cloudData.shifts[shiftKey] = newVal;
-                        postCloudData({
-                            action: 'saveShift',
-                            key: shiftKey,
-                            value: newVal,
-                            oldValue: oldValue,
-                            user: currentUser,
-                            timestamp: getTaipeiTimeString()
-                        });
-                        finalValue = newVal;
-                        updateCellColor(td, newVal);
-                        renderTable();
+                        postCloudData({ action: 'saveShift', key: shiftKey, value: newVal, oldValue: oldValue, user: currentUser, timestamp: getTaipeiTimeString() });
+                        finalValue = newVal; updateCellColor(td, newVal); renderTable();
                     } else {
                         pendingChanges[shiftKey] = { newValue: newVal, oldValue: finalValue };
-                        finalValue = newVal;
-                        td.classList.add('pending-edit');
-                        updateCellColor(td, newVal);
+                        finalValue = newVal; td.classList.add('pending-edit'); updateCellColor(td, newVal);
                         calculateStats(empName, viewSquad, year, month, daysInMonth, otCellId, lvCellId);
                         calculateTotalClassStats(viewSquad, year, month, daysInMonth);
                         calculateDailyOtStats(viewSquad, year, month, daysInMonth);
@@ -1784,9 +1310,7 @@
                 });
 
                 td.appendChild(select);
-                if (pendingChanges[shiftKey] !== undefined) {
-                    td.classList.add('pending-edit');
-                }
+                if (pendingChanges[shiftKey] !== undefined) td.classList.add('pending-edit');
                 updateCellColor(td, finalValue);
                 tr.appendChild(td);
             }
@@ -1794,16 +1318,14 @@
             calculateStats(empName, viewSquad, year, month, daysInMonth, otCellId, lvCellId);
         });
 
-        let trDailyOt = document.createElement('tr');
-        trDailyOt.className = 'daily-ot-row';
+        let trDailyOt = document.createElement('tr'); trDailyOt.className = 'daily-ot-row';
         trDailyOt.innerHTML = `
             <td class="stats-ot"><div class="cell-content">-</div></td>
             <td class="stats-lv"><div class="cell-content">-</div></td>
             <td class="col-name"><div class="cell-content">加班人數</div></td>
         `;
         for (let i = 1; i <= daysInMonth; i++) {
-            let td = document.createElement('td');
-            td.innerHTML = `<div class="cell-content" id="daily_ot_${viewSquad}_${year}_${month}_${i}"></div>`;
+            let td = document.createElement('td'); td.innerHTML = `<div class="cell-content" id="daily_ot_${viewSquad}_${year}_${month}_${i}"></div>`;
             trDailyOt.appendChild(td);
         }
         tbody.appendChild(trDailyOt);
@@ -1814,370 +1336,242 @@
     }
 
     function calculateStats(empName, squad, year, month, daysInMonth, otCellId, lvCellId) {
-        let otCount = 0, lvCount = 0;
-        const currentLeaveOpts = getLeaveOptions();
+        let otCount = 0, lvCount = 0; const currentLeaveOpts = getLeaveOptions();
         for (let i = 1; i <= daysInMonth; i++) {
+            if (isEmployeeResigned(empName, year, month, i)) continue;
             const shiftKey = `${squad}_shift_${year}_${month}_${empName}_${i}`;
             const defaultShift = getDefaultShift(squad, year, month, i);
             let val;
-            if (pendingChanges[shiftKey] !== undefined) {
-                val = pendingChanges[shiftKey].newValue;
-            } else {
+            if (pendingChanges[shiftKey] !== undefined) val = pendingChanges[shiftKey].newValue;
+            else {
                 const savedValue = (cloudData.shifts) ? cloudData.shifts[shiftKey] : undefined;
                 val = (savedValue !== undefined && savedValue !== null) ? savedValue : defaultShift;
             }
             if (val === 'G') otCount++;
             if (currentLeaveOpts.includes(val)) lvCount++;
         }
-        const otElem = document.getElementById(otCellId);
-        const lvElem = document.getElementById(lvCellId);
-        if (otElem) otElem.textContent = otCount;
-        if (lvElem) lvElem.textContent = lvCount;
+        const otElem = document.getElementById(otCellId); const lvElem = document.getElementById(lvCellId);
+        if (otElem) otElem.textContent = otCount; if (lvElem) lvElem.textContent = lvCount;
     }
 
     function updateCellColor(td, value) {
         td.classList.remove('shift-day', 'shift-night', 'shift-g', 'shift-unattended', 'shift-special', 'shift-personal', 'shift-sick', 'shift-physio', 'shift-typhoon', 'shift-return', 'shift-business', 'shift-absent', 'shift-marriage', 'shift-mourning', 'shift-public', 'shift-custom');
         switch (value) {
-            case '日': td.classList.add('shift-day'); break;
-            case '夜': td.classList.add('shift-night'); break;
-            case 'G': td.classList.add('shift-g'); break;
-            case '未': td.classList.add('shift-unattended'); break;
-            case '特': td.classList.add('shift-special'); break;
-            case '事': td.classList.add('shift-personal'); break;
-            case '病': td.classList.add('shift-sick'); break;
-            case '生': td.classList.add('shift-physio'); break;
-            case '颱': td.classList.add('shift-typhoon'); break;
-            case '返': td.classList.add('shift-return'); break;
-            case '差': td.classList.add('shift-business'); break;
-            case '曠': td.classList.add('shift-absent'); break;
-            case '婚': td.classList.add('shift-marriage'); break;
-            case '喪': td.classList.add('shift-mourning'); break;
+            case '日': td.classList.add('shift-day'); break; case '夜': td.classList.add('shift-night'); break;
+            case 'G': td.classList.add('shift-g'); break; case '未': td.classList.add('shift-unattended'); break;
+            case '特': td.classList.add('shift-special'); break; case '事': td.classList.add('shift-personal'); break;
+            case '病': td.classList.add('shift-sick'); break; case '生': td.classList.add('shift-physio'); break;
+            case '颱': td.classList.add('shift-typhoon'); break; case '返': td.classList.add('shift-return'); break;
+            case '差': td.classList.add('shift-business'); break; case '曠': td.classList.add('shift-absent'); break;
+            case '婚': td.classList.add('shift-marriage'); break; case '喪': td.classList.add('shift-mourning'); break;
             case '公': td.classList.add('shift-public'); break;
-            default:
-                if (getLeaveOptions().includes(value)) {
-                    td.classList.add('shift-custom');
-                }
-                break;
+            default: if (getLeaveOptions().includes(value)) td.classList.add('shift-custom'); break;
         }
     }
 
     viewSquadSelect.addEventListener('change', function() {
-        const newSquad = this.value;
-        if (newSquad === currentViewSquad) return;
+        const newSquad = this.value; if (newSquad === currentViewSquad) return;
         if (currentMode === 'edit' && currentViewSquad === currentSquad && Object.keys(pendingChanges).length > 0 && !isManagerOf(currentSquad, currentUser)) {
-            if (!confirm('切換班表將捨棄目前未儲存的變更，確定要繼續嗎？')) {
-                this.value = currentViewSquad;
-                return;
-            }
+            if (!confirm('切換班表將捨棄目前未儲存的變更，確定要繼續嗎？')) { this.value = currentViewSquad; return; }
         }
-        pendingChanges = {};
-        currentViewSquad = newSquad;
-        updateFormStatusUI();
-        updateHighlightBtnUI();
-        renderTable();
+        pendingChanges = {}; currentViewSquad = newSquad;
+        updateFormStatusUI(); updateHighlightBtnUI(); renderTable();
     });
 
     loginSubmitBtn.addEventListener('click', async function() {
-        const squad = loginSquadSelect.value;
-        const selectedUser = loginNameSelect.value;
-        const inputPwd = loginPasswordInput.value;
-        const mode = loginModeSelect.value;
-        if (!squad || !selectedUser) {
-            loginErrorMsg.style.display = 'block';
-            return;
-        }
-
-        showSync();
-        await fetchCloudData();
-
+        const squad = loginSquadSelect.value; const selectedUser = loginNameSelect.value;
+        const inputPwd = loginPasswordInput.value; const mode = loginModeSelect.value;
+        if (!squad || !selectedUser) { loginErrorMsg.style.display = 'block'; return; }
+        showSync(); await fetchCloudData();
         const correctPwd = getUserPassword(selectedUser);
         if (inputPwd === correctPwd) {
-            currentSquad = squad;
-            currentUser = selectedUser;
-            currentViewSquad = squad;
-            currentMode = mode;
+            currentSquad = squad; currentUser = selectedUser; currentViewSquad = squad; currentMode = mode;
             sessionStorage.setItem('schedule_current_squad', squad);
             sessionStorage.setItem('schedule_current_user', selectedUser);
             sessionStorage.setItem('schedule_current_mode', mode);
-            loginErrorMsg.style.display = 'none';
-            loginPasswordInput.value = '';
-            viewSquadSelect.value = squad;
-
-            loginOverlay.style.display = 'none';
-            mainApp.style.display = 'block';
+            loginErrorMsg.style.display = 'none'; loginPasswordInput.value = ''; viewSquadSelect.value = squad;
+            loginOverlay.style.display = 'none'; mainApp.style.display = 'block';
             userInfoDisplay.textContent = `👤 ${currentUser} (${currentSquad})`;
-            applyModeUI();
-            applyMarqueeSettings();
-            updateFormStatusUI();
-            updateHighlightBtnUI();
-            renderTable();
+            applyModeUI(); applyMarqueeSettings(); updateFormStatusUI(); updateHighlightBtnUI(); renderTable();
         } else {
-            loginErrorMsg.textContent = "請選擇班級、姓名或密碼錯誤！";
-            loginErrorMsg.style.display = 'block';
-            hideSync();
+            loginErrorMsg.textContent = "請選擇班級、姓名或密碼錯誤！"; loginErrorMsg.style.display = 'block'; hideSync();
         }
     });
 
     async function checkLoginStatus() {
         await fetchCloudData();
-
         const savedSquad = sessionStorage.getItem('schedule_current_squad');
         const savedUser = sessionStorage.getItem('schedule_current_user');
         const savedMode = sessionStorage.getItem('schedule_current_mode') || 'edit';
         if (savedSquad && savedUser) {
-            currentSquad = savedSquad;
-            currentUser = savedUser;
-            currentViewSquad = savedSquad;
-            currentMode = savedMode;
-            viewSquadSelect.value = savedSquad;
-            loginOverlay.style.display = 'none';
-            mainApp.style.display = 'block';
+            currentSquad = savedSquad; currentUser = savedUser; currentViewSquad = savedSquad; currentMode = savedMode;
+            viewSquadSelect.value = savedSquad; loginOverlay.style.display = 'none'; mainApp.style.display = 'block';
             userInfoDisplay.textContent = (savedUser === superManager) ? `👤 ${superManager} (總管理員)` : `👤 ${savedUser} (${savedSquad})`;
-            applyModeUI();
-            applyMarqueeSettings();
-            updateFormStatusUI();
-            updateHighlightBtnUI();
-            renderTable();
+            applyModeUI(); applyMarqueeSettings(); updateFormStatusUI(); updateHighlightBtnUI(); renderTable();
         } else {
-            loginOverlay.style.display = 'flex';
-            mainApp.style.display = 'none';
+            loginOverlay.style.display = 'flex'; mainApp.style.display = 'none';
         }
     }
 
     changePwdBtn.addEventListener('click', function() {
         oldPwdInput.value = ''; newPwdInput.value = ''; confirmPwdInput.value = '';
-        pwdErrorMsg.style.display = 'none';
-        changePwdModal.style.display = 'flex';
+        pwdErrorMsg.style.display = 'none'; changePwdModal.style.display = 'flex';
     });
-
     cancelPwdBtn.addEventListener('click', () => changePwdModal.style.display = 'none');
-
     savePwdBtn.addEventListener('click', async function() {
         const correctPwd = getUserPassword(currentUser);
-        const oldVal = oldPwdInput.value;
-        const newVal = newPwdInput.value;
-        const confirmVal = confirmPwdInput.value;
-        if (oldVal !== correctPwd) {
-            pwdErrorMsg.textContent = "舊密碼錯誤！";
-            pwdErrorMsg.style.display = "block"; return;
-        }
-        if (!newVal) {
-            pwdErrorMsg.textContent = "新密碼不可空白！";
-            pwdErrorMsg.style.display = "block"; return;
-        }
-        if (newVal !== confirmVal) {
-            pwdErrorMsg.textContent = "兩次輸入的新密碼不一致！";
-            pwdErrorMsg.style.display = "block"; return;
-        }
+        if (oldPwdInput.value !== correctPwd) { pwdErrorMsg.textContent = "舊密碼錯誤！"; pwdErrorMsg.style.display = "block"; return; }
+        if (!newPwdInput.value) { pwdErrorMsg.textContent = "新密碼不可空白！"; pwdErrorMsg.style.display = "block"; return; }
+        if (newPwdInput.value !== confirmPwdInput.value) { pwdErrorMsg.textContent = "兩次輸入的新密碼不一致！"; pwdErrorMsg.style.display = "block"; return; }
         if(!cloudData.passwords) cloudData.passwords = {};
-        cloudData.passwords[currentUser] = newVal;
-        await postCloudData({ action: 'savePassword', key: currentUser, value: newVal });
+        cloudData.passwords[currentUser] = newPwdInput.value;
+        await postCloudData({ action: 'savePassword', key: currentUser, value: newPwdInput.value });
         await fetchCloudData();
-        if (cloudData.passwords[currentUser] !== newVal) {
-            pwdErrorMsg.textContent = "密碼保存失敗，請檢查網路或重新嘗試！";
-            pwdErrorMsg.style.display = "block";
-            return;
-        }
-        alert("密碼修改成功！");
-        changePwdModal.style.display = 'none';
+        if (cloudData.passwords[currentUser] !== newPwdInput.value) { pwdErrorMsg.textContent = "密碼保存失敗，請重新嘗試！"; pwdErrorMsg.style.display = "block"; return; }
+        alert("密碼修改成功！"); changePwdModal.style.display = 'none';
     });
 
     editMarqueeBtn.addEventListener('click', function() {
         marqueeInput.value = marqueeText.textContent;
-        const currentModeSetting = (cloudData.settings && cloudData.settings['marqueeMode']) ? cloudData.settings['marqueeMode'] : 'scroll';
-        const currentSpeed = (cloudData.settings && cloudData.settings['marqueeSpeed']) ? cloudData.settings['marqueeSpeed'] : '30';
-        marqueeModeSelect.value = currentModeSetting;
-        marqueeSpeedSelect.value = currentSpeed;
-        marqueeErrorMsg.style.display = 'none';
-        marqueeModal.style.display = 'flex';
+        marqueeModeSelect.value = (cloudData.settings && cloudData.settings['marqueeMode']) ? cloudData.settings['marqueeMode'] : 'scroll';
+        marqueeSpeedSelect.value = (cloudData.settings && cloudData.settings['marqueeSpeed']) ? cloudData.settings['marqueeSpeed'] : '30';
+        marqueeErrorMsg.style.display = 'none'; marqueeModal.style.display = 'flex';
     });
-
     cancelMarqueeBtn.addEventListener('click', () => marqueeModal.style.display = 'none');
-
     saveMarqueeBtn.addEventListener('click', async function() {
         const newText = marqueeInput.value.trim();
-        if (!newText) {
-            marqueeErrorMsg.textContent = "跑馬燈內容不可空白！";
-            marqueeErrorMsg.style.display = "block"; return;
-        }
-        const newMode = marqueeModeSelect.value;
-        const newSpeed = marqueeSpeedSelect.value;
+        if (!newText) { marqueeErrorMsg.textContent = "跑馬燈內容不可空白！"; marqueeErrorMsg.style.display = "block"; return; }
         if (!cloudData.settings) cloudData.settings = {};
-        cloudData.settings['marqueeText'] = newText;
-        cloudData.settings['marqueeMode'] = newMode;
-        cloudData.settings['marqueeSpeed'] = newSpeed;
+        cloudData.settings['marqueeText'] = newText; cloudData.settings['marqueeMode'] = marqueeModeSelect.value; cloudData.settings['marqueeSpeed'] = marqueeSpeedSelect.value;
         await postCloudData({ action: 'saveSetting', key: 'marqueeText', value: newText });
-        await postCloudData({ action: 'saveSetting', key: 'marqueeMode', value: newMode });
-        await postCloudData({ action: 'saveSetting', key: 'marqueeSpeed', value: newSpeed });
-        marqueeText.textContent = newText;
-        applyMarqueeSettings();
-        alert("跑馬燈文字已更新！");
-        marqueeModal.style.display = 'none';
+        await postCloudData({ action: 'saveSetting', key: 'marqueeMode', value: marqueeModeSelect.value });
+        await postCloudData({ action: 'saveSetting', key: 'marqueeSpeed', value: marqueeSpeedSelect.value });
+        marqueeText.textContent = newText; applyMarqueeSettings();
+        alert("跑馬燈文字已更新！"); marqueeModal.style.display = 'none';
     });
 
-    // 觸發管理假別彈窗
     editLeaveBtn.addEventListener('click', function() {
-        const currentOpts = getLeaveOptions();
-        leaveListInput.value = currentOpts.join('\n');
-        leaveErrorMsg.style.display = 'none';
-        leaveModal.style.display = 'flex';
+        leaveListInput.value = getLeaveOptions().join('\n');
+        leaveErrorMsg.style.display = 'none'; leaveModal.style.display = 'flex';
     });
-
     cancelLeaveBtn.addEventListener('click', () => leaveModal.style.display = 'none');
-
     saveLeaveBtn.addEventListener('click', async function() {
-        const rawText = leaveListInput.value;
-        let newList = rawText.split(/\r?\n/).map(n => n.trim()).filter(n => n !== '');
-        if (newList.length === 0) {
-            leaveErrorMsg.textContent = "假別清單不可為空！至少需要保留一種假別。";
-            leaveErrorMsg.style.display = "block"; return;
-        }
+        let newList = leaveListInput.value.split(/\r?\n/).map(n => n.trim()).filter(n => n !== '');
+        if (newList.length === 0) { leaveErrorMsg.textContent = "至少需要保留一種假別。"; leaveErrorMsg.style.display = "block"; return; }
         if (!cloudData.settings) cloudData.settings = {};
         cloudData.settings['custom_leave_options'] = JSON.stringify(newList);
         await postCloudData({ action: 'saveSetting', key: 'custom_leave_options', value: JSON.stringify(newList) });
-        alert(`假別設定已儲存！共 ${newList.length} 種假別。`);
-        leaveModal.style.display = 'none';
-        renderTable();
+        alert(`假別設定已儲存！`); leaveModal.style.display = 'none'; renderTable();
     });
 
     editEmployeeBtn.addEventListener('click', function() {
         const targetSquad = currentViewSquad || currentSquad;
-        const currentList = getEmployeeList(targetSquad);
-        employeeListInput.value = currentList.join('\n');
-        empErrorMsg.style.display = 'none';
-        empModalTitle.textContent = `管理班表人員 (${targetSquad})`;
+        employeeListInput.value = getRawEmployeeList(targetSquad).join('\n');
+        empErrorMsg.style.display = 'none'; empModalTitle.textContent = `管理班表人員 (${targetSquad})`;
         employeeModal.style.display = 'flex';
     });
     cancelEmpBtn.addEventListener('click', () => employeeModal.style.display = 'none');
     saveEmpBtn.addEventListener('click', async function() {
         const targetSquad = currentViewSquad || currentSquad;
-        const rawText = employeeListInput.value;
-        let newList = rawText.split(/\r?\n/).map(n => n.trim()).filter(n => n !== '');
-        if (newList.length === 0) {
-            empErrorMsg.textContent = "名單不可為空！至少需要一個人。";
-            empErrorMsg.style.display = "block"; return;
-        }
+        let newList = employeeListInput.value.split(/\r?\n/).map(n => n.trim()).filter(n => n !== '');
+        if (newList.length === 0) { empErrorMsg.textContent = "名單不可為空！"; empErrorMsg.style.display = "block"; return; }
         const manager = squadManagers[targetSquad];
-        if (manager && !newList.includes(manager)) {
-            newList.unshift(manager);
-        }
+        if (manager && !newList.includes(manager)) newList.unshift(manager);
         if(!cloudData.settings) cloudData.settings = {};
         cloudData.settings[targetSquad + '_employees'] = JSON.stringify(newList);
         await postCloudData({ action: 'saveSetting', key: targetSquad + '_employees', value: JSON.stringify(newList) });
-        alert(`人員名單已更新！共 ${newList.length} 人。`);
-        employeeModal.style.display = 'none';
-        renderTable();
+        alert(`人員名單已更新！共 ${newList.length} 人。`); employeeModal.style.display = 'none'; renderTable();
+    });
+
+    // 員工離職設定事件
+    editResignationBtn.addEventListener('click', function() {
+        const targetSquad = currentViewSquad || currentSquad;
+        const rawList = getRawEmployeeList(targetSquad);
+        resignationEmpSelect.innerHTML = '<option value="">-- 請選擇員工 --</option>';
+        rawList.forEach(emp => {
+            let opt = document.createElement('option'); opt.value = emp; opt.textContent = emp;
+            resignationEmpSelect.appendChild(opt);
+        });
+        resignationDateInput.value = '';
+        resignationErrorMsg.style.display = 'none';
+        resignationModal.style.display = 'flex';
+    });
+    resignationEmpSelect.addEventListener('change', function() {
+        const empName = this.value;
+        if (!empName) { resignationDateInput.value = ''; return; }
+        const resDates = getResignationDates();
+        resignationDateInput.value = resDates[empName] || '';
+    });
+    cancelResignationBtn.addEventListener('click', () => resignationModal.style.display = 'none');
+    saveResignationBtn.addEventListener('click', async function() {
+        const empName = resignationEmpSelect.value;
+        const rDate = resignationDateInput.value;
+        if (!empName) { resignationErrorMsg.textContent = "請選擇員工！"; resignationErrorMsg.style.display = "block"; return; }
+
+        const resDates = getResignationDates();
+        if (rDate) resDates[empName] = rDate; else delete resDates[empName];
+        if (!cloudData.settings) cloudData.settings = {};
+        cloudData.settings['resignationDates'] = JSON.stringify(resDates);
+
+        showSync();
+        try {
+            await postCloudData({ action: 'saveSetting', key: 'resignationDates', value: JSON.stringify(resDates) });
+            alert(rDate ? `✅ 員工 ${empName} 的離職日已設定為 ${rDate}！` : `✅ 員工 ${empName} 的離職設定已取消！`);
+            resignationModal.style.display = 'none'; renderTable();
+        } catch(e) { alert("儲存失敗，請重試！"); } finally { hideSync(); }
     });
 
     resetPwdBtn.addEventListener('click', function() {
         const targetSquad = currentViewSquad || currentSquad;
-        const empList = getEmployeeList(targetSquad);
-        
-        resetPwdModalTitle.textContent = `重置人員密碼 (${targetSquad})`;
         resetEmpSelect.innerHTML = '<option value="">-- 請選擇員工 --</option>';
-        
-        empList.forEach(emp => {
-            let opt = document.createElement('option');
-            opt.value = emp;
-            opt.textContent = emp;
-            resetEmpSelect.appendChild(opt);
+        getRawEmployeeList(targetSquad).forEach(emp => {
+            let opt = document.createElement('option'); opt.value = emp; opt.textContent = emp; resetEmpSelect.appendChild(opt);
         });
-        
-        resetPwdErrorMsg.style.display = 'none';
-        resetPwdModal.style.display = 'flex';
+        resetPwdModalTitle.textContent = `重置人員密碼 (${targetSquad})`;
+        resetPwdErrorMsg.style.display = 'none'; resetPwdModal.style.display = 'flex';
     });
-
-    cancelResetPwdBtn.addEventListener('click', function() {
-        resetPwdModal.style.display = 'none';
-    });
-
+    cancelResetPwdBtn.addEventListener('click', () => resetPwdModal.style.display = 'none');
     confirmResetPwdBtn.addEventListener('click', async function() {
         const selectedEmp = resetEmpSelect.value;
-        if (!selectedEmp) {
-            resetPwdErrorMsg.textContent = "請先選擇要重置密碼的員工！";
-            resetPwdErrorMsg.style.display = "block";
-            return;
-        }
-
-        const confirmReset = await showConfirmModal(
-            `Are you sure you want to reset password for ${selectedEmp} to "0000"? / 確定要將【${selectedEmp}】的密碼重置為 "0000" 嗎？`
-        );
+        if (!selectedEmp) { resetPwdErrorMsg.textContent = "請先選擇員工！"; resetPwdErrorMsg.style.display = "block"; return; }
+        const confirmReset = await showConfirmModal(`Are you sure you want to reset password for ${selectedEmp} to "0000"? / 確定要將【${selectedEmp}】的密碼重置為 "0000" 嗎？`);
         if (!confirmReset) return;
-
         showSync();
         try {
             if (!cloudData.passwords) cloudData.passwords = {};
             cloudData.passwords[selectedEmp] = "0000";
-            
-            await postCloudData({ 
-                action: 'savePassword', 
-                key: selectedEmp, 
-                value: '0000' 
-            });
-
-            alert(`✅ 已成功將【${selectedEmp}】的密碼重置為 0000！`);
-            resetPwdModal.style.display = 'none';
-        } catch (err) {
-            console.error("重置密碼失敗", err);
-            alert("❌ 重置密碼失敗，請稍後再試。");
-        } finally {
-            hideSync();
-        }
+            await postCloudData({ action: 'savePassword', key: selectedEmp, value: '0000' });
+            alert(`✅ 已成功將【${selectedEmp}】的密碼重置為 0000！`); resetPwdModal.style.display = 'none';
+        } catch (err) { alert("❌ 重置密碼失敗。"); } finally { hideSync(); }
     });
 
     logoutBtn.addEventListener('click', function() {
-        sessionStorage.removeItem('schedule_current_squad');
-        sessionStorage.removeItem('schedule_current_user');
-        sessionStorage.removeItem('schedule_current_mode');
-        currentUser = null;
-        currentSquad = null;
-        currentViewSquad = null;
-        pendingChanges = {};
-        loginSquadSelect.value = '';
-        loginNameSelect.innerHTML = '<option value="">-- 請選擇姓名 --</option>';
-        loginPasswordInput.value = '';
+        sessionStorage.clear(); currentUser = null; currentSquad = null; currentViewSquad = null; pendingChanges = {};
+        loginSquadSelect.value = ''; loginNameSelect.innerHTML = '<option value="">-- 請選擇姓名 --</option>'; loginPasswordInput.value = '';
         checkLoginStatus();
     });
 
     otLimitSelect.addEventListener('change', function() {
-        if (currentMode === 'view') return;
-        if (!currentViewSquad) return;
-        if (!isManagerOf(currentViewSquad, currentUser)) return;
-        const year = yearSelect.value;
-        const month = monthSelect.value;
-        const limitKey = `${currentViewSquad}_otlimit_${year}_${month}`;
+        if (currentMode === 'view' || !currentViewSquad || !isManagerOf(currentViewSquad, currentUser)) return;
+        const limitKey = `${currentViewSquad}_otlimit_${yearSelect.value}_${monthSelect.value}`;
         if (!cloudData.otLimits) cloudData.otLimits = {};
         cloudData.otLimits[limitKey] = this.value;
         postCloudData({ action: 'saveOtLimit', key: limitKey, value: this.value });
     });
 
-    const now = new Date();
-    const currentYear = now.getFullYear();
+    const now = new Date(); const currentYear = now.getFullYear();
     for (let y = currentYear - 5; y <= currentYear + 5; y++) {
-        let opt = document.createElement('option');
-        opt.value = y; opt.text = y;
-        if (y === currentYear) opt.selected = true;
-        yearSelect.appendChild(opt);
+        let opt = document.createElement('option'); opt.value = y; opt.text = y;
+        if (y === currentYear) opt.selected = true; yearSelect.appendChild(opt);
     }
     for (let m = 1; m <= 12; m++) {
-        let opt = document.createElement('option');
-        opt.value = m; opt.text = m;
-        if (m === (now.getMonth() + 1)) opt.selected = true;
-        monthSelect.appendChild(opt);
+        let opt = document.createElement('option'); opt.value = m; opt.text = m;
+        if (m === (now.getMonth() + 1)) opt.selected = true; monthSelect.appendChild(opt);
     }
-
-    yearSelect.addEventListener('change', async function() {
-        await fetchCloudData();
-        renderTable();
-    });
-    monthSelect.addEventListener('change', async function() {
-        await fetchCloudData();
-        renderTable();
-    });
-
+    yearSelect.addEventListener('change', async function() { await fetchCloudData(); renderTable(); });
+    monthSelect.addEventListener('change', async function() { await fetchCloudData(); renderTable(); });
     toggleStatsBtn.addEventListener('click', function() {
-        document.body.classList.toggle('hide-stats');
-        this.textContent = document.body.classList.contains('hide-stats') ? '顯示統計' : '隱藏統計';
+        document.body.classList.toggle('hide-stats'); this.textContent = document.body.classList.contains('hide-stats') ? '顯示統計' : '隱藏統計';
     });
 
     checkLoginStatus();
