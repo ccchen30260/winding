@@ -714,8 +714,18 @@
     loginSquadSelect.addEventListener('change', function() {
         const squad = this.value;
         loginNameSelect.innerHTML = '<option value="">-- 請選擇姓名 --</option>';
-        if (squad && squadEmployeesDefault[squad]) {
-            squadEmployeesDefault[squad].forEach(emp => {
+        if (squad) {
+            const now = new Date();
+            const currentY = now.getFullYear();
+            const currentM = now.getMonth() + 1;
+            const currentD = now.getDate();
+            
+            // 取得該班級最新員工名單，並過濾掉已達離職日的員工
+            const activeEmployees = getRawEmployeeList(squad).filter(emp => {
+                return !isEmployeeResigned(emp, currentY, currentM, currentD);
+            });
+
+            activeEmployees.forEach(emp => {
                 let opt = document.createElement('option');
                 opt.value = emp; opt.textContent = emp;
                 loginNameSelect.appendChild(opt);
