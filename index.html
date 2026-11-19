@@ -1005,12 +1005,19 @@
         return false;
     }
 
-    // 判斷在該檢視月份是否已超過離職月份（次月起不顯示該員工）
+    // 判斷在該檢視月份是否隱藏該員工（離職次月起，或新進員工尚未開始輪班的月份）
     function isEmployeeHiddenForMonth(empName, year, month) {
         const resDates = getResignationDates();
         if (resDates[empName]) {
             const [rY, rM] = resDates[empName].split('-').map(Number);
             if (year > rY || (year === rY && month > rM)) {
+                return true;
+            }
+        }
+        const startDates = getShiftStartDates();
+        if (startDates[empName]) {
+            const [sY, sM] = startDates[empName].split('-').map(Number);
+            if (year < sY || (year === sY && month < sM)) {
                 return true;
             }
         }
@@ -1042,7 +1049,7 @@
         return false;
     }
 
-    // 取得供排表與統計用的員工名單（自動濾除離職次月後的員工）
+    // 取得供排表與統計用的員工名單（自動濾除離職次月後與尚未開始輪班月份的員工）
     function getEmployeeList(squad, year, month) {
         const raw = getRawEmployeeList(squad);
         if (year !== undefined && month !== undefined) {
