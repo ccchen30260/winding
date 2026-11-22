@@ -174,18 +174,18 @@
             background: #ffffff; border-radius: 16px; border: 1px solid var(--border-ios); -webkit-overflow-scrolling: touch;
         }
         table { border-collapse: separate; border-spacing: 0; width: 100%; text-align: center; font-size: 14px; background: #ffffff; white-space: nowrap; color: var(--text-primary); }
-        th, td { border-right: 1px solid var(--border-ios); border-bottom: 1px solid var(--border-ios); padding: 0; min-width: 32px; height: 30px; box-sizing: border-box; background-clip: padding-box; }
+        th, td { border-right: 1px solid var(--border-ios); border-bottom: 1px solid var(--border-ios); padding: 0; min-width: 32px; height: 30px; box-sizing: border-box; background-clip: padding-box; position: relative; }
         th:first-child, td:first-child { border-left: 1px solid var(--border-ios); }
         tr:first-child th { border-top: 1px solid var(--border-ios); }
         th { background: #f8f9fa; font-weight: 600; color: var(--text-secondary); }
-        thead tr:nth-child(1) th { position: sticky; top: 0; z-index: 1; }
-        thead tr:nth-child(2) th { position: sticky; top: 30px; z-index: 1; }
-        thead tr:nth-child(3) th { position: sticky; top: 60px; z-index: 1; }
+        thead tr:nth-child(1) th { position: sticky; top: 0; z-index: 4; }
+        thead tr:nth-child(2) th { position: sticky; top: 30px; z-index: 4; }
+        thead tr:nth-child(3) th { position: sticky; top: 60px; z-index: 4; }
 
-        .stats-ot { position: sticky; left: 0; width: 40px; min-width: 40px; z-index: 2; color: var(--ios-blue); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios); }
-        .stats-lv { position: sticky; left: 40px; width: 40px; min-width: 40px; z-index: 2; color: var(--ios-red); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios); }
-        .col-name { position: sticky; left: 80px; width: 70px; min-width: 70px; z-index: 2; font-weight: 600; background: #f8f9fa; box-shadow: 1px 0 6px rgba(0,0,0,0.02); border-right: 1px solid var(--border-ios); color: var(--text-primary); }
-        thead th.stats-ot, thead th.stats-lv, thead th.col-name { z-index: 3 !important; background: #f2f2f7 !important; color: var(--text-primary) !important; text-shadow: none; }
+        .stats-ot { position: sticky; left: 0; width: 40px; min-width: 40px; z-index: 3; color: var(--ios-blue); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios); }
+        .stats-lv { position: sticky; left: 40px; width: 40px; min-width: 40px; z-index: 3; color: var(--ios-red); background: #f8f9fa; font-weight: 600; border-right: 1px solid var(--border-ios); }
+        .col-name { position: sticky; left: 80px; width: 70px; min-width: 70px; z-index: 3; font-weight: 600; background: #f8f9fa; box-shadow: 1px 0 6px rgba(0,0,0,0.02); border-right: 1px solid var(--border-ios); color: var(--text-primary); }
+        thead th.stats-ot, thead th.stats-lv, thead th.col-name { z-index: 5 !important; background: #f2f2f7 !important; color: var(--text-primary) !important; text-shadow: none; }
 
         body.hide-stats .stats-ot, body.hide-stats .stats-lv { display: none !important; }
         body.hide-stats .col-name { left: 0 !important; }
@@ -203,10 +203,24 @@
         .shift-select {
             width: 100%; height: 30px; border: none; background: transparent; font-size: 13px; font-family: inherit;
             text-align: center; text-align-last: center; appearance: none; -webkit-appearance: none; -moz-appearance: none;
-            cursor: pointer; outline: none; color: inherit; font-weight: 500;
+            cursor: pointer; outline: none; color: inherit; font-weight: 500; position: relative;
         }
         .shift-select:disabled { opacity: 1; background: transparent; cursor: default; }
         .shift-select option { background: #ffffff; color: #1c1c1e; }
+
+        td.cell-watermark::before {
+            content: attr(data-watermark);
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(60, 60, 67, 0.28);
+            pointer-events: none;
+            user-select: none;
+        }
 
         .shift-day { background-color: var(--bg-day); color: #000; }
         .shift-night { background-color: var(--bg-night); color: #000; }
@@ -1448,6 +1462,12 @@
                 dailyMarks[markKey] = newMark;
                 cloudData.settings[viewSquad + '_dailyMarks'] = dailyMarks;
                 postCloudData({ action: 'saveSetting', key: viewSquad + '_dailyMarks', value: JSON.stringify(dailyMarks) });
+                document.querySelectorAll(`#tableBody td[data-day="${i}"]`).forEach(cell => {
+                    const sel = cell.querySelector('select.shift-select');
+                    const inactive = cell.getAttribute('data-inactive') === '1';
+                    const val = sel ? sel.value : '';
+                    updateCellWatermark(cell, val, newMark, inactive);
+                });
             });
             thMark.appendChild(selectMark);
             trMark.appendChild(thMark);
@@ -1487,6 +1507,9 @@
                 const isBeforeStart = isEmployeeBeforeStart(empName, year, month, i);
                 const isInactiveDay = isResigned || isBeforeStart;
                 const shiftKey = `${viewSquad}_shift_${year}_${month}_${empName}_${i}`;
+                const markKey = `${viewSquad}_mark_${year}_${month}_${i}`;
+                td.setAttribute('data-day', i);
+                td.setAttribute('data-inactive', isInactiveDay ? '1' : '0');
 
                 let finalValue;
                 if (isInactiveDay) {
@@ -1581,6 +1604,7 @@
                         finalValue = newVal;
                         td.classList.add('pending-edit');
                         updateCellColor(td, newVal);
+                        updateCellWatermark(td, newVal, dailyMarks[markKey] || '', isInactiveDay);
                         calculateStats(empName, viewSquad, year, month, daysInMonth, otCellId, lvCellId);
                         calculateTotalClassStats(viewSquad, year, month, daysInMonth);
                         calculateDailyOtStats(viewSquad, year, month, daysInMonth);
@@ -1593,6 +1617,7 @@
                     td.classList.add('pending-edit');
                 }
                 updateCellColor(td, finalValue);
+                updateCellWatermark(td, finalValue, dailyMarks[markKey] || '', isInactiveDay);
                 tr.appendChild(td);
             }
             tbody.appendChild(tr);
@@ -1664,6 +1689,16 @@
                     td.classList.add('shift-custom');
                 }
                 break;
+        }
+    }
+
+    function updateCellWatermark(td, value, dayMark, isInactiveDay) {
+        if (!isInactiveDay && value === '' && dayMark) {
+            td.setAttribute('data-watermark', dayMark);
+            td.classList.add('cell-watermark');
+        } else {
+            td.removeAttribute('data-watermark');
+            td.classList.remove('cell-watermark');
         }
     }
 
