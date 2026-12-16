@@ -125,11 +125,11 @@
 
         .user-info { font-size: 13px; font-weight: 500; color: var(--text-primary); background: #f8f9fa; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border-ios); margin-right: 4px; }
 
-        .change-pwd-btn, .logout-btn, .toggle-btn, .form-status-btn, .highlight-btn, .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn, .edit-resignation-btn, .edit-new-emp-btn {
+        .change-pwd-btn, .logout-btn, .toggle-btn, .form-status-btn, .highlight-btn, .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn, .edit-resignation-btn, .edit-new-emp-btn, .edit-transfer-btn {
             padding: 5px 12px; font-size: 12px; font-weight: 500; color: var(--ios-blue); background: #f8f9fa;
             border: 1px solid var(--border-ios); border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
         }
-        .change-pwd-btn:hover, .logout-btn:hover, .toggle-btn:hover, .form-status-btn:hover, .highlight-btn:hover, .edit-marquee-btn:hover, .edit-employee-btn:hover, .edit-leave-btn:hover, .edit-resignation-btn:hover, .edit-new-emp-btn:hover { background: #e5e5ea; }
+        .change-pwd-btn:hover, .logout-btn:hover, .toggle-btn:hover, .form-status-btn:hover, .highlight-btn:hover, .edit-marquee-btn:hover, .edit-employee-btn:hover, .edit-leave-btn:hover, .edit-resignation-btn:hover, .edit-new-emp-btn:hover, .edit-transfer-btn:hover { background: #e5e5ea; }
 
         .logout-btn { color: var(--ios-red); background: #fff0f0; border-color: #ffcccc; font-size: 15px !important; font-weight: 700 !important; padding: 6px 18px !important; }
         .logout-btn:hover { background: #ffe5e5; }
@@ -138,9 +138,25 @@
         .highlight-btn.active { background: var(--ios-blue); color: #fff; border-color: var(--ios-blue); }
         .highlight-btn.active:hover { background: #0066d9; }
         .highlight-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn, .edit-resignation-btn, .edit-new-emp-btn { color: #555; }
+        .edit-marquee-btn, .edit-employee-btn, .edit-leave-btn, .edit-resignation-btn, .edit-new-emp-btn, .edit-transfer-btn { color: #555; }
         .edit-resignation-btn { color: #d97706 !important; }
         .edit-new-emp-btn { color: #059669 !important; }
+        .edit-transfer-btn { color: #7c3aed !important; }
+
+        .transfer-history-box {
+            margin-top: 14px; max-height: 150px; overflow-y: auto; border: 1px solid var(--border-ios);
+            border-radius: 10px; background: #f8f9fa; padding: 8px 10px; text-align: left; font-size: 13px;
+        }
+        .transfer-history-item {
+            display: flex; align-items: center; justify-content: space-between; padding: 5px 4px;
+            border-bottom: 1px solid var(--border-ios); gap: 8px;
+        }
+        .transfer-history-item:last-child { border-bottom: none; }
+        .transfer-del-btn {
+            background: #ffe5e5; color: var(--ios-red); border: 1px solid #ffcccc; border-radius: 6px;
+            padding: 2px 8px; font-size: 12px; cursor: pointer; font-weight: 600; flex-shrink: 0;
+        }
+        .transfer-del-btn:hover { background: #ffcccc; }
 
         .btn-confirm {
             position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: none; padding: 14px 28px;
@@ -468,6 +484,57 @@
     </div>
 </div>
 
+<!-- 員工班別調整視窗 -->
+<div id="transferModal" class="login-overlay" style="display: none; z-index: 10000;">
+    <div class="login-card" style="max-width: 450px;">
+        <h2>🔄 員工班別調整</h2>
+        <div class="login-field">
+            <label for="transferEmpSelect">員工</label>
+            <select id="transferEmpSelect">
+                <option value="">-- 請選擇員工 --</option>
+            </select>
+        </div>
+        <div class="login-field" id="transferCustomEmpField" style="display: none;">
+            <label for="transferCustomEmpInput">輸入員工姓名</label>
+            <input type="text" id="transferCustomEmpInput" placeholder="請輸入員工姓名（例如：賈斯汀）">
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <div class="login-field" style="flex: 1;">
+                <label for="transferFromSquadSelect">調整原班別</label>
+                <select id="transferFromSquadSelect">
+                    <option value="S1">S1</option>
+                    <option value="S2">S2</option>
+                    <option value="S3">S3</option>
+                    <option value="S4">S4</option>
+                </select>
+            </div>
+            <div class="login-field" style="flex: 1;">
+                <label for="transferToSquadSelect">調整後班別</label>
+                <select id="transferToSquadSelect">
+                    <option value="S1">S1</option>
+                    <option value="S2">S2</option>
+                    <option value="S3" selected>S3</option>
+                    <option value="S4">S4</option>
+                </select>
+            </div>
+        </div>
+        <div class="login-field">
+            <label for="transferDateInput">調整日期</label>
+            <input type="date" id="transferDateInput">
+            <small style="color:var(--text-muted); display:block; margin-top:4px;">提示：調整日期起（含當日）原班別班表將顯示空白，調整日期前新班別班表將顯示空白。</small>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button id="cancelTransferBtn" class="login-btn" style="background-color: #6c757d;">取消</button>
+            <button id="saveTransferBtn" class="login-btn" style="background-color: #7c3aed;">儲存調整</button>
+        </div>
+        <div id="transferErrorMsg" class="login-error"></div>
+        <div id="transferHistoryContainer" style="margin-top: 14px; text-align: left;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">已設定的班別調整紀錄：</div>
+            <div id="transferHistoryList" class="transfer-history-box"></div>
+        </div>
+    </div>
+</div>
+
 <!-- 重置人員密碼視窗 -->
 <div id="resetPwdModal" class="login-overlay" style="display: none; z-index: 10000;">
     <div class="login-card">
@@ -559,6 +626,7 @@
             <button id="editLeaveBtn" class="edit-leave-btn" style="display:none;">🏷️ 管理假別</button>
             <button id="editEmployeeBtn" class="edit-employee-btn" style="display:none;">👥 管理班表人員</button>
             <button id="editNewEmpStartBtn" class="edit-new-emp-btn" style="display:none;">🆕 新進員工設定</button>
+            <button id="editTransferBtn" class="edit-transfer-btn" style="display:none;">🔄 員工班別調整</button>
             <button id="editResignationBtn" class="edit-resignation-btn" style="display:none;">🚶 設定離職</button>
             <button id="resetPwdBtn" class="edit-employee-btn" style="display:none; color: var(--ios-red);">🔑 重置人員密碼</button>
             <button id="logoutBtn" class="logout-btn">登出</button>
@@ -716,6 +784,19 @@
     const cancelNewEmpStartBtn = document.getElementById('cancelNewEmpStartBtn');
     const newEmpStartErrorMsg = document.getElementById('newEmpStartErrorMsg');
 
+    const editTransferBtn = document.getElementById('editTransferBtn');
+    const transferModal = document.getElementById('transferModal');
+    const transferEmpSelect = document.getElementById('transferEmpSelect');
+    const transferCustomEmpField = document.getElementById('transferCustomEmpField');
+    const transferCustomEmpInput = document.getElementById('transferCustomEmpInput');
+    const transferFromSquadSelect = document.getElementById('transferFromSquadSelect');
+    const transferToSquadSelect = document.getElementById('transferToSquadSelect');
+    const transferDateInput = document.getElementById('transferDateInput');
+    const saveTransferBtn = document.getElementById('saveTransferBtn');
+    const cancelTransferBtn = document.getElementById('cancelTransferBtn');
+    const transferErrorMsg = document.getElementById('transferErrorMsg');
+    const transferHistoryList = document.getElementById('transferHistoryList');
+
     const resetPwdBtn = document.getElementById('resetPwdBtn');
     const resetPwdModal = document.getElementById('resetPwdModal');
     const resetPwdModalTitle = document.getElementById('resetPwdModalTitle');
@@ -743,6 +824,7 @@
             editLeaveBtn.style.display = 'none';
             editEmployeeBtn.style.display = 'none';
             editNewEmpStartBtn.style.display = 'none';
+            editTransferBtn.style.display = 'none';
             editResignationBtn.style.display = 'none';
             resetPwdBtn.style.display = 'none';
             confirmBtn.style.display = 'none';
@@ -783,6 +865,7 @@
         const rawList = getRawEmployeeList(squad);
         rawList.forEach(emp => {
             if (isEmployeeResigned(emp, tY, tM, tD)) return;
+            if (isEmployeeInactiveDueToTransfer(squad, emp, tY, tM, tD)) return;
             let opt = document.createElement('option');
             opt.value = emp;
             opt.textContent = emp;
@@ -980,7 +1063,6 @@
         return (cloudData.settings && cloudData.settings[key]) ? cloudData.settings[key] : {};
     }
 
-    // 取得原始人員名單（包含已離職人員）
     function getRawEmployeeList(squad) {
         const key = squad + '_employees';
         if (cloudData.settings && cloudData.settings[key]) {
@@ -1007,7 +1089,7 @@
         return {};
     }
 
-    // 判斷該員工在指定日期是否已離職（大於離職日當天）
+    // 判斷指定日期是否已超過該員工的離職日（最後上班日）
     function isEmployeeResigned(empName, year, month, day) {
         const resDates = getResignationDates();
         if (resDates[empName]) {
@@ -1019,8 +1101,8 @@
         return false;
     }
 
-    // 判斷在該檢視月份是否隱藏該員工（離職次月起，或新進員工尚未開始輪班的月份）
-    function isEmployeeHiddenForMonth(empName, year, month) {
+    // 判斷在該檢視月份是否隱藏該員工（離職次月起、新進員工尚未開始輪班的月份，或已調班離開/尚未調入之月份）
+    function isEmployeeHiddenForMonth(empName, year, month, squad) {
         const resDates = getResignationDates();
         if (resDates[empName]) {
             const [rY, rM] = resDates[empName].split('-').map(Number);
@@ -1035,7 +1117,59 @@
                 return true;
             }
         }
+        if (squad) {
+            const empTransfers = getSquadTransfers().filter(t => t.empName === empName);
+            if (empTransfers.length > 0) {
+                const viewYM = year * 100 + month;
+                const isTransferOutMonth = empTransfers.some(t => {
+                    if (t.fromSquad !== squad) return false;
+                    const [tY, tM] = t.transferDate.split('-').map(Number);
+                    return (tY * 100 + tM) === viewYM;
+                });
+                if (!isTransferOutMonth) {
+                    const daysInMonth = new Date(year, month, 0).getDate();
+                    let hasActiveDay = false;
+                    for (let d = 1; d <= daysInMonth; d++) {
+                        if (!isEmployeeInactiveDueToTransfer(squad, empName, year, month, d)) {
+                            hasActiveDay = true;
+                            break;
+                        }
+                    }
+                    if (!hasActiveDay) return true;
+                }
+            }
+        }
         return false;
+    }
+
+    // 取得員工班別調整紀錄陣列 [{ id, empName, fromSquad, toSquad, transferDate }]
+    function getSquadTransfers() {
+        if (cloudData.settings && cloudData.settings['squadTransfers']) {
+            try {
+                const parsed = typeof cloudData.settings['squadTransfers'] === 'string'
+                    ? JSON.parse(cloudData.settings['squadTransfers'])
+                    : cloudData.settings['squadTransfers'];
+                if (Array.isArray(parsed)) return parsed;
+            } catch(e) { }
+        }
+        return [];
+    }
+
+    // 判斷該員工在指定班別與日期是否因班別調整而為非所屬班別（調整日前於新班別、調整日起於原班別）
+    function isEmployeeInactiveDueToTransfer(squad, empName, year, month, day) {
+        const transfers = getSquadTransfers()
+            .filter(t => t.empName === empName)
+            .sort((a, b) => a.transferDate.localeCompare(b.transferDate));
+        if (transfers.length === 0) return false;
+
+        const targetStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        let effectiveSquad = transfers[0].fromSquad;
+        for (const t of transfers) {
+            if (targetStr >= t.transferDate) {
+                effectiveSquad = t.toSquad;
+            }
+        }
+        return effectiveSquad !== squad;
     }
 
     // 取得新進員工開始輪班日對應表 { empName: "YYYY-MM-DD" }
@@ -1063,11 +1197,11 @@
         return false;
     }
 
-    // 取得供排表與統計用的員工名單（自動濾除離職次月後與尚未開始輪班月份的員工）
+    // 取得供排表與統計用的員工名單（自動濾除離職次月後、尚未開始輪班及已調班之員工）
     function getEmployeeList(squad, year, month) {
         const raw = getRawEmployeeList(squad);
         if (year !== undefined && month !== undefined) {
-            return raw.filter(emp => !isEmployeeHiddenForMonth(emp, year, month));
+            return raw.filter(emp => !isEmployeeHiddenForMonth(emp, year, month, squad));
         }
         return raw;
     }
@@ -1225,7 +1359,7 @@
                 const defaultShift = getDefaultShift(squad, year, month, i);
                 let val;
 
-                if (isEmployeeResigned(empName, year, month, i) || isEmployeeBeforeStart(empName, year, month, i)) {
+                if (isEmployeeResigned(empName, year, month, i) || isEmployeeBeforeStart(empName, year, month, i) || isEmployeeInactiveDueToTransfer(squad, empName, year, month, i)) {
                     val = '';
                 } else {
                     if (pendingChanges[shiftKey] !== undefined) {
@@ -1259,7 +1393,7 @@
             }
             let dailyOtCount = 0;
             empList.forEach(empName => {
-                if (isEmployeeResigned(empName, year, month, i) || isEmployeeBeforeStart(empName, year, month, i)) return;
+                if (isEmployeeResigned(empName, year, month, i) || isEmployeeBeforeStart(empName, year, month, i) || isEmployeeInactiveDueToTransfer(squad, empName, year, month, i)) return;
                 const shiftKey = `${squad}_shift_${year}_${month}_${empName}_${i}`;
                 let val;
                 if (pendingChanges[shiftKey] !== undefined) {
@@ -1386,6 +1520,7 @@
             editLeaveBtn.style.display = isManagerOfView ? '' : 'none';
             editEmployeeBtn.style.display = isManagerOfView ? '' : 'none';
             editNewEmpStartBtn.style.display = isManagerOfView ? '' : 'none';
+            editTransferBtn.style.display = isManagerOfView ? '' : 'none';
             editResignationBtn.style.display = isManagerOfView ? '' : 'none';
             resetPwdBtn.style.display = isManagerOfView ? '' : 'none';
         } else {
@@ -1394,6 +1529,7 @@
             editLeaveBtn.style.display = 'none';
             editEmployeeBtn.style.display = 'none';
             editNewEmpStartBtn.style.display = 'none';
+            editTransferBtn.style.display = 'none';
             editResignationBtn.style.display = 'none';
             resetPwdBtn.style.display = 'none';
         }
@@ -1505,7 +1641,8 @@
                 const baseDefaultShift = getDefaultShift(viewSquad, year, month, i);
                 const isResigned = isEmployeeResigned(empName, year, month, i);
                 const isBeforeStart = isEmployeeBeforeStart(empName, year, month, i);
-                const isInactiveDay = isResigned || isBeforeStart;
+                const isTransferredInactive = isEmployeeInactiveDueToTransfer(viewSquad, empName, year, month, i);
+                const isInactiveDay = isResigned || isBeforeStart || isTransferredInactive;
                 const shiftKey = `${viewSquad}_shift_${year}_${month}_${empName}_${i}`;
                 const markKey = `${viewSquad}_mark_${year}_${month}_${i}`;
                 td.setAttribute('data-day', i);
@@ -1566,7 +1703,7 @@
                         let otherOtCount = 0;
                         let empList = getEmployeeList(viewSquad, year, month);
                         empList.forEach(otherEmp => {
-                            if (otherEmp === empName || isEmployeeResigned(otherEmp, year, month, i) || isEmployeeBeforeStart(otherEmp, year, month, i)) return;
+                            if (otherEmp === empName || isEmployeeResigned(otherEmp, year, month, i) || isEmployeeBeforeStart(otherEmp, year, month, i) || isEmployeeInactiveDueToTransfer(viewSquad, otherEmp, year, month, i)) return;
                             const key = `${viewSquad}_shift_${year}_${month}_${otherEmp}_${i}`;
                             const def = getDefaultShift(viewSquad, year, month, i);
                             let val;
@@ -1647,7 +1784,7 @@
         let otCount = 0, lvCount = 0;
         const currentLeaveOpts = getLeaveOptions();
         for (let i = 1; i <= daysInMonth; i++) {
-            if (isEmployeeResigned(empName, year, month, i) || isEmployeeBeforeStart(empName, year, month, i)) continue;
+            if (isEmployeeResigned(empName, year, month, i) || isEmployeeBeforeStart(empName, year, month, i) || isEmployeeInactiveDueToTransfer(squad, empName, year, month, i)) continue;
             const shiftKey = `${squad}_shift_${year}_${month}_${empName}_${i}`;
             const defaultShift = getDefaultShift(squad, year, month, i);
             let val;
@@ -2036,6 +2173,173 @@
         } catch(e) {
             newEmpStartErrorMsg.textContent = "儲存失敗，請重試！";
             newEmpStartErrorMsg.style.display = "block";
+        } finally {
+            hideSync();
+        }
+    });
+
+    // 員工班別調整設定事件
+    function renderTransferHistoryList() {
+        const transfers = getSquadTransfers().slice().sort((a, b) => b.transferDate.localeCompare(a.transferDate));
+        transferHistoryList.innerHTML = '';
+        if (transfers.length === 0) {
+            transferHistoryList.innerHTML = '<div style="color: var(--text-muted); padding: 4px 0;">尚無班別調整紀錄</div>';
+            return;
+        }
+        transfers.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'transfer-history-item';
+            row.innerHTML = `
+                <span><strong>${item.empName}</strong>：${item.fromSquad} → ${item.toSquad}（${item.transferDate}）</span>
+            `;
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'transfer-del-btn';
+            delBtn.textContent = '刪除';
+            delBtn.addEventListener('click', async function() {
+                const ok = await showConfirmModal(`確定要刪除【${item.empName}】於 ${item.transferDate}（${item.fromSquad} → ${item.toSquad}）的班別調整紀錄嗎？`);
+                if (!ok) return;
+                const updated = getSquadTransfers().filter(t => t.id !== item.id);
+                if (!cloudData.settings) cloudData.settings = {};
+                cloudData.settings['squadTransfers'] = JSON.stringify(updated);
+                showSync();
+                try {
+                    await postCloudData({ action: 'saveSetting', key: 'squadTransfers', value: JSON.stringify(updated) });
+                    renderTransferHistoryList();
+                    renderTable();
+                    showAlertModal(`✅ 已刪除【${item.empName}】的班別調整紀錄！`);
+                } finally {
+                    hideSync();
+                }
+            });
+            row.appendChild(delBtn);
+            transferHistoryList.appendChild(row);
+        });
+    }
+
+    editTransferBtn.addEventListener('click', function() {
+        const targetSquad = currentViewSquad || currentSquad || 'S1';
+        transferEmpSelect.innerHTML = '<option value="">-- 請選擇員工 --</option>';
+
+        ['S1', 'S2', 'S3', 'S4'].forEach(sq => {
+            const rawList = getRawEmployeeList(sq);
+            if (rawList.length > 0) {
+                const group = document.createElement('optgroup');
+                group.label = `${sq} 班人員`;
+                rawList.forEach(emp => {
+                    const opt = document.createElement('option');
+                    opt.value = emp;
+                    opt.setAttribute('data-squad', sq);
+                    opt.textContent = `${emp} (${sq})`;
+                    group.appendChild(opt);
+                });
+                transferEmpSelect.appendChild(group);
+            }
+        });
+
+        const customOpt = document.createElement('option');
+        customOpt.value = '__CUSTOM__';
+        customOpt.textContent = '+ 手動輸入員工姓名...';
+        transferEmpSelect.appendChild(customOpt);
+
+        transferCustomEmpField.style.display = 'none';
+        transferCustomEmpInput.value = '';
+        transferFromSquadSelect.value = targetSquad;
+        transferToSquadSelect.value = (targetSquad === 'S3') ? 'S1' : 'S3';
+        transferDateInput.value = '';
+        transferErrorMsg.style.display = 'none';
+        renderTransferHistoryList();
+        transferModal.style.display = 'flex';
+    });
+
+    transferEmpSelect.addEventListener('change', function() {
+        if (this.value === '__CUSTOM__') {
+            transferCustomEmpField.style.display = 'block';
+            transferCustomEmpInput.focus();
+            return;
+        }
+        transferCustomEmpField.style.display = 'none';
+        const selectedOpt = this.options[this.selectedIndex];
+        const empSquad = selectedOpt ? selectedOpt.getAttribute('data-squad') : '';
+        if (empSquad) {
+            transferFromSquadSelect.value = empSquad;
+            if (transferToSquadSelect.value === empSquad) {
+                transferToSquadSelect.value = (empSquad === 'S3') ? 'S1' : 'S3';
+            }
+        }
+    });
+
+    cancelTransferBtn.addEventListener('click', () => transferModal.style.display = 'none');
+
+    saveTransferBtn.addEventListener('click', async function() {
+        let empName = transferEmpSelect.value;
+        if (empName === '__CUSTOM__') {
+            empName = transferCustomEmpInput.value.trim();
+        }
+        const fromSquad = transferFromSquadSelect.value;
+        const toSquad = transferToSquadSelect.value;
+        const transferDate = transferDateInput.value;
+
+        if (!empName) {
+            transferErrorMsg.textContent = "請選擇或輸入員工姓名！";
+            transferErrorMsg.style.display = "block";
+            return;
+        }
+        if (fromSquad === toSquad) {
+            transferErrorMsg.textContent = "調整原班別與調整後班別不可相同！";
+            transferErrorMsg.style.display = "block";
+            return;
+        }
+        if (!transferDate) {
+            transferErrorMsg.textContent = "請選擇調整日期！";
+            transferErrorMsg.style.display = "block";
+            return;
+        }
+
+        const transfers = getSquadTransfers();
+        const existingIdx = transfers.findIndex(t => t.empName === empName && t.transferDate === transferDate);
+        const record = {
+            id: existingIdx >= 0 ? transfers[existingIdx].id : ('tf_' + Date.now()),
+            empName: empName,
+            fromSquad: fromSquad,
+            toSquad: toSquad,
+            transferDate: transferDate
+        };
+        if (existingIdx >= 0) {
+            transfers[existingIdx] = record;
+        } else {
+            transfers.push(record);
+        }
+
+        if (!cloudData.settings) cloudData.settings = {};
+        cloudData.settings['squadTransfers'] = JSON.stringify(transfers);
+
+        const fromList = getRawEmployeeList(fromSquad).slice();
+        const toList = getRawEmployeeList(toSquad).slice();
+        const promises = [
+            postCloudData({ action: 'saveSetting', key: 'squadTransfers', value: JSON.stringify(transfers) })
+        ];
+
+        if (!fromList.includes(empName)) {
+            fromList.push(empName);
+            cloudData.settings[fromSquad + '_employees'] = JSON.stringify(fromList);
+            promises.push(postCloudData({ action: 'saveSetting', key: fromSquad + '_employees', value: JSON.stringify(fromList) }));
+        }
+        if (!toList.includes(empName)) {
+            toList.push(empName);
+            cloudData.settings[toSquad + '_employees'] = JSON.stringify(toList);
+            promises.push(postCloudData({ action: 'saveSetting', key: toSquad + '_employees', value: JSON.stringify(toList) }));
+        }
+
+        showSync();
+        try {
+            await Promise.all(promises);
+            transferModal.style.display = 'none';
+            renderTable();
+            showAlertModal(`✅ 已設定員工【${empName}】於 ${transferDate}<br>從 ${fromSquad} 調整至 ${toSquad}！`);
+        } catch (e) {
+            transferErrorMsg.textContent = "儲存失敗，請重試！";
+            transferErrorMsg.style.display = "block";
         } finally {
             hideSync();
         }
