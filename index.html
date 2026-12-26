@@ -157,6 +157,11 @@
             padding: 2px 8px; font-size: 12px; cursor: pointer; font-weight: 600; flex-shrink: 0;
         }
         .transfer-del-btn:hover { background: #ffcccc; }
+        .transfer-edit-btn {
+            background: #f3e8ff; color: #7c3aed; border: 1px solid #ddd6fe; border-radius: 6px;
+            padding: 2px 8px; font-size: 12px; cursor: pointer; font-weight: 600; flex-shrink: 0;
+        }
+        .transfer-edit-btn:hover { background: #e9d5ff; }
 
         .btn-confirm {
             position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: none; padding: 14px 28px;
@@ -486,7 +491,7 @@
 
 <!-- 員工班別調整視窗 -->
 <div id="transferModal" class="login-overlay" style="display: none; z-index: 10000;">
-    <div class="login-card" style="max-width: 450px;">
+    <div class="login-card" style="max-width: 460px; max-height: 90vh; overflow-y: auto;">
         <h2>🔄 員工班別調整</h2>
         <div class="login-field">
             <label for="transferEmpSelect">員工</label>
@@ -522,6 +527,13 @@
             <label for="transferDateInput">調整日期</label>
             <input type="date" id="transferDateInput">
             <small style="color:var(--text-muted); display:block; margin-top:4px;">提示：調整日期起（含當日）原班別班表將顯示空白，調整日期前新班別班表將顯示空白。</small>
+        </div>
+        <div class="login-field">
+            <label for="transferInsertAfterSelect">新班別排序位置（放在哪位員工下面）</label>
+            <select id="transferInsertAfterSelect">
+                <option value="__END__">-- 排在名單最後面 --</option>
+            </select>
+            <small style="color:var(--text-muted); display:block; margin-top:4px;">提示：依工號排序，例如「山博」調整到 S4 時，可選擇排在「拉斯特」下面。若人員已在新班別名單中，儲存後也會自動移動至新位置。</small>
         </div>
         <div style="display: flex; gap: 10px; margin-top: 16px;">
             <button id="cancelTransferBtn" class="login-btn" style="background-color: #6c757d;">取消</button>
@@ -792,6 +804,7 @@
     const transferFromSquadSelect = document.getElementById('transferFromSquadSelect');
     const transferToSquadSelect = document.getElementById('transferToSquadSelect');
     const transferDateInput = document.getElementById('transferDateInput');
+    const transferInsertAfterSelect = document.getElementById('transferInsertAfterSelect');
     const saveTransferBtn = document.getElementById('saveTransferBtn');
     const cancelTransferBtn = document.getElementById('cancelTransferBtn');
     const transferErrorMsg = document.getElementById('transferErrorMsg');
@@ -2179,6 +2192,49 @@
     });
 
     // 員工班別調整設定事件
+    // 依目標班別與選定員工動態更新「放在哪位員工下面」下拉選單
+    function populateTransferInsertAfterOptions(preserveSelection = false) {
+        const toSquad = transferToSquadSelect.value;
+        const empName = (transferEmpSelect.value === '__CUSTOM__')
+            ? transferCustomEmpInput.value.trim()
+            : transferEmpSelect.value;
+        const prevVal = transferInsertAfterSelect.value;
+
+        const rawToList = getRawEmployeeList(toSquad);
+        const existingIdx = empName ? rawToList.indexOf(empName) : -1;
+        const candidates = rawToList.filter(name => name !== empName);
+
+        transferInsertAfterSelect.innerHTML = '';
+
+        const optTop = document.createElement('option');
+        optTop.value = '__TOP__';
+        optTop.textContent = '-- 排在名單最前面 --';
+        transferInsertAfterSelect.appendChild(optTop);
+
+        candidates.forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = `排在「${name}」下面`;
+            transferInsertAfterSelect.appendChild(opt);
+        });
+
+        const optEnd = document.createElement('option');
+        optEnd.value = '__END__';
+        optEnd.textContent = '-- 排在名單最後面 --';
+        transferInsertAfterSelect.appendChild(optEnd);
+
+        const hasPrev = preserveSelection && Array.from(transferInsertAfterSelect.options).some(o => o.value === prevVal);
+        if (hasPrev) {
+            transferInsertAfterSelect.value = prevVal;
+        } else if (existingIdx === 0) {
+            transferInsertAfterSelect.value = '__TOP__';
+        } else if (existingIdx > 0) {
+            transferInsertAfterSelect.value = rawToList[existingIdx - 1];
+        } else {
+            transferInsertAfterSelect.value = '__END__';
+        }
+    }
+
     function renderTransferHistoryList() {
         const transfers = getSquadTransfers().slice().sort((a, b) => b.transferDate.localeCompare(a.transferDate));
         transferHistoryList.innerHTML = '';
@@ -2189,9 +2245,49 @@
         transfers.forEach(item => {
             const row = document.createElement('div');
             row.className = 'transfer-history-item';
-            row.innerHTML = `
-                <span><strong>${item.empName}</strong>：${item.fromSquad} → ${item.toSquad}（${item.transferDate}）</span>
-            `;
+
+            const infoSpan = document.createElement('span');
+            const nameEl = document.createElement('strong');
+            nameEl.textContent = item.empName;
+            infoSpan.appendChild(nameEl);
+            let posText = '';
+            if (item.insertAfter === '__TOP__') posText = '，排在最前面';
+            else if (item.insertAfter && item.insertAfter !== '__END__') posText = `，排在「${item.insertAfter}」下面`;
+            infoSpan.appendChild(document.createTextNode(`：${item.fromSquad} → ${item.toSquad}（${item.transferDate}${posText}）`));
+            row.appendChild(infoSpan);
+
+            const btnGroup = document.createElement('div');
+            btnGroup.style.cssText = 'display: flex; gap: 6px; flex-shrink: 0;';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'transfer-edit-btn';
+            editBtn.textContent = '編輯';
+            editBtn.addEventListener('click', function() {
+                const matchedOpt = Array.from(transferEmpSelect.options).find(
+                    opt => opt.value === item.empName && opt.getAttribute('data-squad') === item.fromSquad
+                ) || Array.from(transferEmpSelect.options).find(opt => opt.value === item.empName);
+
+                if (matchedOpt) {
+                    transferEmpSelect.value = matchedOpt.value;
+                    transferCustomEmpField.style.display = 'none';
+                    transferCustomEmpInput.value = '';
+                } else {
+                    transferEmpSelect.value = '__CUSTOM__';
+                    transferCustomEmpField.style.display = 'block';
+                    transferCustomEmpInput.value = item.empName;
+                }
+
+                transferFromSquadSelect.value = item.fromSquad;
+                transferToSquadSelect.value = item.toSquad;
+                transferDateInput.value = item.transferDate;
+                populateTransferInsertAfterOptions(false);
+                if (item.insertAfter && Array.from(transferInsertAfterSelect.options).some(o => o.value === item.insertAfter)) {
+                    transferInsertAfterSelect.value = item.insertAfter;
+                }
+                transferErrorMsg.style.display = 'none';
+            });
+
             const delBtn = document.createElement('button');
             delBtn.type = 'button';
             delBtn.className = 'transfer-del-btn';
@@ -2212,7 +2308,10 @@
                     hideSync();
                 }
             });
-            row.appendChild(delBtn);
+
+            btnGroup.appendChild(editBtn);
+            btnGroup.appendChild(delBtn);
+            row.appendChild(btnGroup);
             transferHistoryList.appendChild(row);
         });
     }
@@ -2248,6 +2347,7 @@
         transferToSquadSelect.value = (targetSquad === 'S3') ? 'S1' : 'S3';
         transferDateInput.value = '';
         transferErrorMsg.style.display = 'none';
+        populateTransferInsertAfterOptions(false);
         renderTransferHistoryList();
         transferModal.style.display = 'flex';
     });
@@ -2256,6 +2356,7 @@
         if (this.value === '__CUSTOM__') {
             transferCustomEmpField.style.display = 'block';
             transferCustomEmpInput.focus();
+            populateTransferInsertAfterOptions(true);
             return;
         }
         transferCustomEmpField.style.display = 'none';
@@ -2267,6 +2368,15 @@
                 transferToSquadSelect.value = (empSquad === 'S3') ? 'S1' : 'S3';
             }
         }
+        populateTransferInsertAfterOptions(false);
+    });
+
+    transferToSquadSelect.addEventListener('change', function() {
+        populateTransferInsertAfterOptions(false);
+    });
+
+    transferCustomEmpInput.addEventListener('input', function() {
+        populateTransferInsertAfterOptions(true);
     });
 
     cancelTransferBtn.addEventListener('click', () => transferModal.style.display = 'none');
@@ -2279,6 +2389,7 @@
         const fromSquad = transferFromSquadSelect.value;
         const toSquad = transferToSquadSelect.value;
         const transferDate = transferDateInput.value;
+        const insertAfter = transferInsertAfterSelect.value || '__END__';
 
         if (!empName) {
             transferErrorMsg.textContent = "請選擇或輸入員工姓名！";
@@ -2303,7 +2414,8 @@
             empName: empName,
             fromSquad: fromSquad,
             toSquad: toSquad,
-            transferDate: transferDate
+            transferDate: transferDate,
+            insertAfter: insertAfter
         };
         if (existingIdx >= 0) {
             transfers[existingIdx] = record;
@@ -2316,6 +2428,7 @@
 
         const fromList = getRawEmployeeList(fromSquad).slice();
         const toList = getRawEmployeeList(toSquad).slice();
+        const oldToListJson = JSON.stringify(toList);
         const promises = [
             postCloudData({ action: 'saveSetting', key: 'squadTransfers', value: JSON.stringify(transfers) })
         ];
@@ -2325,18 +2438,41 @@
             cloudData.settings[fromSquad + '_employees'] = JSON.stringify(fromList);
             promises.push(postCloudData({ action: 'saveSetting', key: fromSquad + '_employees', value: JSON.stringify(fromList) }));
         }
-        if (!toList.includes(empName)) {
-            toList.push(empName);
-            cloudData.settings[toSquad + '_employees'] = JSON.stringify(toList);
-            promises.push(postCloudData({ action: 'saveSetting', key: toSquad + '_employees', value: JSON.stringify(toList) }));
+
+        // 若人員已在新班別名單中，先移除舊位置再依指定位置插入，確保排序完全正確
+        const existingToIdx = toList.indexOf(empName);
+        if (existingToIdx !== -1) {
+            toList.splice(existingToIdx, 1);
         }
+        if (insertAfter === '__TOP__') {
+            toList.unshift(empName);
+        } else if (insertAfter !== '__END__') {
+            const afterIdx = toList.indexOf(insertAfter);
+            if (afterIdx !== -1) {
+                toList.splice(afterIdx + 1, 0, empName);
+            } else {
+                toList.push(empName);
+            }
+        } else {
+            toList.push(empName);
+        }
+
+        const newToListJson = JSON.stringify(toList);
+        if (newToListJson !== oldToListJson) {
+            cloudData.settings[toSquad + '_employees'] = newToListJson;
+            promises.push(postCloudData({ action: 'saveSetting', key: toSquad + '_employees', value: newToListJson }));
+        }
+
+        let posText = '名單最後面';
+        if (insertAfter === '__TOP__') posText = '名單最前面';
+        else if (insertAfter !== '__END__') posText = `「${insertAfter}」下面`;
 
         showSync();
         try {
             await Promise.all(promises);
             transferModal.style.display = 'none';
             renderTable();
-            showAlertModal(`✅ 已設定員工【${empName}】於 ${transferDate}<br>從 ${fromSquad} 調整至 ${toSquad}！`);
+            showAlertModal(`✅ 已設定員工【${empName}】於 ${transferDate}<br>從 ${fromSquad} 調整至 ${toSquad}（排在 ${posText}）！`);
         } catch (e) {
             transferErrorMsg.textContent = "儲存失敗，請重試！";
             transferErrorMsg.style.display = "block";
